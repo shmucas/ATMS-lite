@@ -40,7 +40,7 @@ function BaseLayerControl(props: {
 }) {
   return (
     <div className="leaflet-top leaflet-right">
-      <div className="leaflet-control leaflet-bar m-2 flex overflow-hidden rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-panel)] text-xs font-semibold">
+      <div className="leaflet-control leaflet-bar m-2 flex overflow-hidden rounded-lg border border-line-strong bg-panel text-xs font-semibold">
         {(['street', 'satellite'] as BaseLayer[]).map((l) => (
           <button
             key={l}
@@ -48,8 +48,8 @@ function BaseLayerControl(props: {
             onClick={() => props.onChange(l)}
             className={
               props.layer === l
-                ? 'px-3 py-1.5 bg-[var(--color-accent)]/15 text-[var(--color-accent)]'
-                : 'px-3 py-1.5 text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
+                ? 'px-3 py-1.5 bg-accent/15 text-accent'
+                : 'px-3 py-1.5 text-ink-2 hover:bg-panel-2'
             }
           >
             {l === 'street' ? 'Street' : 'Satellite'}
@@ -159,13 +159,13 @@ function MapContextMenu({
 
   return (
     <div
-      className="absolute z-[900] min-w-[180px] rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-panel)] py-1 text-sm shadow-xl"
+      className="absolute z-[900] min-w-[180px] rounded-lg border border-line-strong bg-panel py-1 text-sm shadow-xl"
       style={{ left: menu.x, top: menu.y }}
       onContextMenu={(e) => e.preventDefault()}
     >
       <button
         type="button"
-        className="block w-full px-3.5 py-2 text-left text-[var(--color-ink)] hover:bg-[var(--color-panel-2)]"
+        className="block w-full px-3.5 py-2 text-left text-ink hover:bg-panel-2"
         onMouseDown={(e) => {
           // Leaflet's own "click" listener sits on the map container between
           // this button and the document root, so it fires (and closes the
@@ -194,13 +194,13 @@ function MarkerContextMenu({
 }) {
   return (
     <div
-      className="absolute z-[900] min-w-[180px] rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-panel)] py-1 text-sm shadow-xl"
+      className="absolute z-[900] min-w-[180px] rounded-lg border border-line-strong bg-panel py-1 text-sm shadow-xl"
       style={{ left: menu.x, top: menu.y }}
       onContextMenu={(e) => e.preventDefault()}
     >
       <button
         type="button"
-        className="block w-full px-3.5 py-2 text-left text-[var(--color-offline)] hover:bg-[var(--color-panel-2)]"
+        className="block w-full px-3.5 py-2 text-left text-offline hover:bg-panel-2"
         onMouseDown={(e) => {
           // Same propagation issue as MapContextMenu: stop the click from
           // reaching Leaflet's map click listener before it closes the menu.
@@ -290,14 +290,14 @@ function DropPin({
         />
       )}
       <div className="absolute inset-x-0 top-3 z-[900] flex justify-center">
-        <div className="flex items-center gap-2 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-3 py-2 text-xs shadow-xl">
-          <span className="text-[var(--color-ink-2)]">
+        <div className="flex items-center gap-2 rounded-lg border border-line-strong bg-panel px-3 py-2 text-xs shadow-xl">
+          <span className="text-ink-2">
             {placed ? 'Drag the pin to fine-tune it' : 'Click the map to drop the pin'}
           </span>
           {placed && (
             <button
               type="button"
-              className="rounded-md bg-[var(--color-accent)] px-3 py-1.5 font-semibold text-black hover:brightness-110"
+              className="rounded-md bg-accent px-3 py-1.5 font-semibold text-black hover:brightness-110"
               onClick={() => onConfirm(placed.lat, placed.lng)}
             >
               Place pin here
@@ -305,7 +305,7 @@ function DropPin({
           )}
           <button
             type="button"
-            className="rounded-md border border-[var(--color-line-strong)] px-3 py-1.5 font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]"
+            className="rounded-md border border-line-strong px-3 py-1.5 font-semibold text-ink-2 hover:bg-panel-2"
             onClick={onCancel}
           >
             Cancel

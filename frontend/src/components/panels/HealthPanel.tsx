@@ -6,7 +6,7 @@ const SERIES = 'var(--color-accent)'
 
 function Sparkline({ values }: { values: number[] }) {
   if (values.length < 2) {
-    return <div className="h-10 text-xs text-[var(--color-ink-3)]">collecting...</div>
+    return <div className="h-10 text-xs text-ink-3">collecting...</div>
   }
   const w = 400
   const h = 40
@@ -43,13 +43,13 @@ function uptimeText(ticks?: number) {
 
 function Tile(props: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] px-3 py-2.5">
-      <div className="text-[11px] text-[var(--color-ink-3)]">{props.label}</div>
-      <div className="mt-0.5 text-xl font-semibold text-[var(--color-ink)]">
+    <div className="rounded-lg border border-line bg-panel-2 px-3 py-2.5">
+      <div className="text-[11px] text-ink-3">{props.label}</div>
+      <div className="mt-0.5 text-xl font-semibold text-ink">
         {props.value}
       </div>
       {props.hint && (
-        <div className="text-[10px] text-[var(--color-ink-3)]">{props.hint}</div>
+        <div className="text-[10px] text-ink-3">{props.hint}</div>
       )}
     </div>
   )
@@ -89,18 +89,18 @@ export function HealthPanel(props: {
       </div>
 
       <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
           Poll latency · last {history.length}
         </h3>
         <Sparkline values={history} />
       </section>
 
       <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
           Events
         </h3>
         {events.length === 0 ? (
-          <div className="py-4 text-center text-sm text-[var(--color-ink-3)]">
+          <div className="py-4 text-center text-sm text-ink-3">
             No events yet.
           </div>
         ) : (
@@ -108,9 +108,9 @@ export function HealthPanel(props: {
             {[...events].reverse().slice(0, 30).map((e, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2 border-b border-[var(--color-line)] py-1.5 text-xs last:border-0"
+                className="flex items-start gap-2 border-b border-line py-1.5 text-xs last:border-0"
               >
-                <span className="tabular w-20 shrink-0 text-[var(--color-ink-3)]">
+                <span className="tabular w-20 shrink-0 text-ink-3">
                   {e.ts.slice(11, 19)}
                 </span>
                 <span
@@ -129,7 +129,7 @@ export function HealthPanel(props: {
                 >
                   {e.kind}
                 </span>
-                <span className="text-[var(--color-ink-2)]">{e.detail}</span>
+                <span className="text-ink-2">{e.detail}</span>
               </div>
             ))}
           </div>

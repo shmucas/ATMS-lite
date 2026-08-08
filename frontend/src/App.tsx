@@ -97,7 +97,7 @@ export function App() {
       />
 
       {backendDown && (
-        <div className="z-[1000] bg-[var(--color-offline)] px-4 py-1.5 text-center text-xs font-semibold text-white">
+        <div className="z-[1000] bg-offline px-4 py-1.5 text-center text-xs font-semibold text-white">
           Backend link lost. Reconnecting...
         </div>
       )}
@@ -141,14 +141,14 @@ export function App() {
             onCancelPick={() => setPicking(false)}
           />
           {stream.wsConnected && stream.intersections.length === 0 && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-[var(--color-ink-3)]">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-ink-3">
               No intersections yet. Right-click the map to add one.
             </div>
           )}
 
           {unpinned.length > 0 && (
-            <div className="absolute right-4 top-4 z-[500] max-w-[240px] rounded-lg border border-[var(--color-line)] bg-[var(--color-panel)]/90 p-3 text-xs text-[var(--color-ink-2)] backdrop-blur">
-              <div className="mb-1.5 font-semibold text-[var(--color-ink)]">
+            <div className="absolute right-4 top-4 z-[500] max-w-[240px] rounded-lg border border-line bg-panel/90 p-3 text-xs text-ink-2 backdrop-blur">
+              <div className="mb-1.5 font-semibold text-ink">
                 Unpinned ({unpinned.length})
               </div>
               <div className="space-y-1">
@@ -160,13 +160,13 @@ export function App() {
                       setSelected(null);
                       setEditor(draftFromInfo(i));
                     }}
-                    className="block w-full truncate rounded-md px-1.5 py-1 text-left hover:bg-[var(--color-panel-2)] hover:text-[var(--color-ink)]"
+                    className="block w-full truncate rounded-md px-1.5 py-1 text-left hover:bg-panel-2 hover:text-ink"
                   >
                     {i.name}
                   </button>
                 ))}
               </div>
-              <div className="mt-1.5 text-[10px] text-[var(--color-ink-3)]">
+              <div className="mt-1.5 text-[10px] text-ink-3">
                 Not shown on the map. Click one to pin it.
               </div>
             </div>
@@ -174,7 +174,7 @@ export function App() {
 
           {/* Map legend, bottom-center, so status reads without opening anything. */}
           {stream.intersections.length > 0 && (
-            <div className="absolute bottom-4 left-1/2 z-[500] flex -translate-x-1/2 flex-col items-stretch gap-1 rounded-lg border border-[var(--color-line)] bg-[var(--color-panel)]/90 px-3 py-2 text-[11px] text-[var(--color-ink-2)] backdrop-blur">
+            <div className="absolute bottom-4 left-1/2 z-[500] flex -translate-x-1/2 flex-col items-stretch gap-1 rounded-lg border border-line bg-panel/90 px-3 py-2 text-[11px] text-ink-2 backdrop-blur">
               <Legend
                 color="var(--color-online)"
                 label="Online"
@@ -208,16 +208,16 @@ export function App() {
                   }
                 />
               )}
-              <div className="pointer-events-none mt-1 text-[10px] text-[var(--color-ink-3)]">
+              <div className="pointer-events-none mt-1 text-[10px] text-ink-3">
                 Click a signal for detail
               </div>
             </div>
           )}
 
           {statusFilter && (
-            <div className="absolute bottom-20 left-1/2 z-[500] max-h-[240px] w-[240px] -translate-x-1/2 overflow-y-auto rounded-lg border border-[var(--color-line)] bg-[var(--color-panel)]/95 p-3 text-xs text-[var(--color-ink-2)] shadow-xl backdrop-blur">
+            <div className="absolute bottom-20 left-1/2 z-[500] max-h-[240px] w-[240px] -translate-x-1/2 overflow-y-auto rounded-lg border border-line bg-panel/95 p-3 text-xs text-ink-2 shadow-xl backdrop-blur">
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="font-semibold text-[var(--color-ink)]">
+                <span className="font-semibold text-ink">
                   {statusFilter === "online" ? "Online" : "Offline"} (
                   {statusFilter === "online"
                     ? onlineIntersections.length
@@ -227,7 +227,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter(null)}
-                  className="text-[var(--color-ink-3)] hover:text-[var(--color-ink)]"
+                  className="text-ink-3 hover:text-ink"
                   aria-label="Close"
                 >
                   ×
@@ -246,7 +246,7 @@ export function App() {
                       setSelected(i.id);
                       setStatusFilter(null);
                     }}
-                    className="block w-full truncate rounded-md px-1.5 py-1 text-left hover:bg-[var(--color-panel-2)] hover:text-[var(--color-ink)]"
+                    className="block w-full truncate rounded-md px-1.5 py-1 text-left hover:bg-panel-2 hover:text-ink"
                   >
                     {i.name}
                   </button>
@@ -255,7 +255,7 @@ export function App() {
                   ? onlineIntersections
                   : offlineIntersections
                 ).length === 0 && (
-                  <div className="text-[var(--color-ink-3)]">None</div>
+                  <div className="text-ink-3">None</div>
                 )}
               </div>
             </div>
@@ -314,18 +314,18 @@ export function App() {
             onClick={() => setConfirmDelete(null)}
           >
             <div
-              className="w-[320px] rounded-lg border border-[var(--color-line)] bg-[var(--color-panel)] p-4 shadow-xl"
+              className="w-[320px] rounded-lg border border-line bg-panel p-4 shadow-xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="text-sm font-semibold text-[var(--color-ink)]">
+              <div className="text-sm font-semibold text-ink">
                 Remove {confirmDelete.name}?
               </div>
-              <div className="mt-1 text-xs text-[var(--color-ink-2)]">
+              <div className="mt-1 text-xs text-ink-2">
                 This removes it from the network and stops polling. The
                 controller itself is not touched.
               </div>
               {deleteError && (
-                <div className="mt-2 rounded-md border border-[var(--color-offline)]/30 bg-[var(--color-offline)]/10 px-2.5 py-1.5 text-xs text-[var(--color-offline)]">
+                <div className="mt-2 rounded-md border border-offline/30 bg-offline/10 px-2.5 py-1.5 text-xs text-offline">
                   {deleteError}
                 </div>
               )}
@@ -333,14 +333,14 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(null)}
-                  className="rounded-md border border-[var(--color-line-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]"
+                  className="rounded-md border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink-2 hover:bg-panel-2"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={runDelete}
-                  className="rounded-md bg-[var(--color-offline)] px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110"
+                  className="rounded-md bg-offline px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110"
                 >
                   Remove
                 </button>
@@ -370,7 +370,7 @@ function Legend({
     <>
       <span className="h-2 w-2 rounded-full" style={{ background: color }} />
       <span>
-        {label} <span className="text-[var(--color-ink-3)]">({count})</span>
+        {label} <span className="text-ink-3">({count})</span>
       </span>
     </>
   );
@@ -385,8 +385,8 @@ function Legend({
       onClick={onClick}
       className={
         active
-          ? "flex items-center gap-2 rounded-md bg-[var(--color-panel-2)] px-1 -mx-1 text-[var(--color-ink)]"
-          : "flex items-center gap-2 rounded-md px-1 -mx-1 hover:bg-[var(--color-panel-2)]"
+          ? "flex items-center gap-2 rounded-md bg-panel-2 px-1 -mx-1 text-ink"
+          : "flex items-center gap-2 rounded-md px-1 -mx-1 hover:bg-panel-2"
       }
     >
       {content}

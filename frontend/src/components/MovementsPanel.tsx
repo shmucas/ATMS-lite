@@ -54,7 +54,7 @@ function MovementCard({
   }
 
   return (
-    <div className="space-y-2.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] p-3">
+    <div className="space-y-2.5 rounded-lg border border-line bg-panel-2 p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
@@ -77,7 +77,7 @@ function MovementCard({
         <button
           type="button"
           onClick={onRemove}
-          className="shrink-0 rounded-md p-1 text-[var(--color-ink-3)] hover:bg-[var(--color-panel)] hover:text-[var(--color-offline)]"
+          className="shrink-0 rounded-md p-1 text-ink-3 hover:bg-panel hover:text-offline"
           aria-label="Remove movement"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -87,7 +87,7 @@ function MovementCard({
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
           Lanes
         </span>
         {movement.lanes.map((kind, i) => (
@@ -108,7 +108,7 @@ function MovementCard({
               <button
                 type="button"
                 onClick={() => removeLane(i)}
-                className="px-1 text-sm text-[var(--color-ink-3)] hover:text-[var(--color-offline)]"
+                className="px-1 text-sm text-ink-3 hover:text-offline"
                 aria-label="Remove lane"
               >
                 ×
@@ -119,14 +119,14 @@ function MovementCard({
         <button
           type="button"
           onClick={addLane}
-          className="rounded-md border border-[var(--color-line-strong)] px-1.5 py-1 text-[10px] font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]"
+          className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
         >
           + Lane
         </button>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+        <label className="flex items-center gap-1.5 text-xs text-ink-2">
           Phase
           <input
             type="number"
@@ -135,10 +135,10 @@ function MovementCard({
             onChange={(e) =>
               onChange({ ...movement, phase: Math.max(1, parseInt(e.target.value, 10) || 1) })
             }
-            className="w-14 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-2 py-1 text-xs text-[var(--color-ink)]"
+            className="w-14 rounded-md border border-line-strong bg-panel px-2 py-1 text-xs text-ink"
           />
         </label>
-        <span className="tabular text-[10px] text-[var(--color-ink-3)]">
+        <span className="tabular text-[10px] text-ink-3">
           {movement.lat.toFixed(5)}, {movement.lon.toFixed(5)}
         </span>
       </div>
@@ -147,7 +147,7 @@ function MovementCard({
           mini map above - the auto-placed compass heading is just a
           starting point, real intersections rarely sit dead on N/E/S/W. */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
           Heading
         </span>
         <input
@@ -158,16 +158,16 @@ function MovementCard({
           onChange={(e) =>
             onChange({ ...movement, heading: normalizeHeading(parseInt(e.target.value, 10) || 0) })
           }
-          className="w-16 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-2 py-1 text-xs text-[var(--color-ink)]"
+          className="w-16 rounded-md border border-line-strong bg-panel px-2 py-1 text-xs text-ink"
         />
-        <span className="text-[10px] text-[var(--color-ink-3)]">°</span>
+        <span className="text-[10px] text-ink-3">°</span>
         <div className="ml-1 flex items-center gap-1">
           {NUDGES.map((n) => (
             <button
               key={n}
               type="button"
               onClick={() => onChange({ ...movement, heading: normalizeHeading(movement.heading + n) })}
-              className="rounded-md border border-[var(--color-line-strong)] px-1.5 py-1 text-[10px] font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]"
+              className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
             >
               {n > 0 ? `+${n}°` : `${n}°`}
             </button>
@@ -179,7 +179,7 @@ function MovementCard({
           max={359}
           value={Math.round(movement.heading)}
           onChange={(e) => onChange({ ...movement, heading: normalizeHeading(parseInt(e.target.value, 10)) })}
-          className="mt-1 w-full accent-[var(--color-accent)]"
+          className="mt-1 w-full accent-accent"
         />
       </div>
     </div>
@@ -201,7 +201,7 @@ export function MovementsPanel(props: {
 
   if (info.lat == null || info.lon == null) {
     return (
-      <div className="py-8 text-center text-sm text-[var(--color-ink-3)]">
+      <div className="py-8 text-center text-sm text-ink-3">
         Pin this intersection on the map before configuring lane movements.
       </div>
     )
@@ -243,7 +243,7 @@ export function MovementsPanel(props: {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
           Lane movements
         </h3>
         {draft.length > 0 ? (
@@ -256,17 +256,17 @@ export function MovementsPanel(props: {
             onDragMovement={dragMovement}
           />
         ) : (
-          <div className="rounded-lg border border-dashed border-[var(--color-line-strong)] py-8 text-center text-xs text-[var(--color-ink-3)]">
+          <div className="rounded-lg border border-dashed border-line-strong py-8 text-center text-xs text-ink-3">
             No movements yet. Add one below to place a lane-use arrow.
           </div>
         )}
-        <div className="mt-1.5 text-[10px] text-[var(--color-ink-3)]">
+        <div className="mt-1.5 text-[10px] text-ink-3">
           Drag an arrow on the satellite view to reposition it; use Heading below to rotate it onto
           the real lane.
         </div>
         {draft.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md border border-[var(--color-line)] bg-[var(--color-panel-2)] px-2.5 py-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md border border-line bg-panel-2 px-2.5 py-2">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
               Rotate all
             </span>
             {NUDGES.map((n) => (
@@ -274,12 +274,12 @@ export function MovementsPanel(props: {
                 key={n}
                 type="button"
                 onClick={() => rotateAll(n)}
-                className="rounded-md border border-[var(--color-line-strong)] px-1.5 py-1 text-[10px] font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]"
+                className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
               >
                 {n > 0 ? `+${n}°` : `${n}°`}
               </button>
             ))}
-            <span className="text-[10px] text-[var(--color-ink-3)]">
+            <span className="text-[10px] text-ink-3">
               nudges every arrow together - use this if the whole intersection is skewed off compass
             </span>
           </div>
@@ -289,7 +289,7 @@ export function MovementsPanel(props: {
       <button
         type="button"
         onClick={addMovement}
-        className="w-full rounded-md border border-[var(--color-line-strong)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]"
+        className="w-full rounded-md border border-line-strong px-2.5 py-1.5 text-xs font-semibold text-ink-2 hover:bg-panel-2"
       >
         + Add movement
       </button>
@@ -309,17 +309,17 @@ export function MovementsPanel(props: {
       </div>
 
       {error && (
-        <div className="rounded-md border border-[var(--color-offline)]/30 bg-[var(--color-offline)]/10 px-3 py-2 text-xs text-[var(--color-offline)]">
+        <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-xs text-offline">
           {error}
         </div>
       )}
 
-      <div className="flex items-center justify-end gap-2 border-t border-[var(--color-line)] pt-3">
+      <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
         <button
           type="button"
           disabled={!dirty || saving}
           onClick={onDiscard}
-          className="rounded-lg border border-[var(--color-line-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)] disabled:opacity-40"
+          className="rounded-lg border border-line-strong px-3.5 py-2 text-xs font-semibold text-ink-2 hover:bg-panel-2 disabled:opacity-40"
         >
           Discard
         </button>
@@ -327,7 +327,7 @@ export function MovementsPanel(props: {
           type="button"
           disabled={!dirty || saving}
           onClick={onSave}
-          className="rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-semibold text-black hover:brightness-110 disabled:opacity-40"
+          className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-black hover:brightness-110 disabled:opacity-40"
         >
           {saving ? 'Saving…' : 'Save movements'}
         </button>

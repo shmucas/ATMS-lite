@@ -95,20 +95,20 @@ export function PhaseStatusTable({ snapshot }: { snapshot: Snapshot }) {
 
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
         Phase &amp; call status
       </h3>
-      <div className="scroll-thin overflow-x-auto rounded-lg border border-[var(--color-line)]">
+      <div className="scroll-thin overflow-x-auto rounded-lg border border-line">
         <table className="w-full border-collapse text-xs">
           <thead>
-            <tr className="bg-[var(--color-panel-2)]">
-              <th className="sticky left-0 bg-[var(--color-panel-2)] px-2.5 py-1.5 text-left font-semibold text-[var(--color-ink-3)]">
+            <tr className="bg-panel-2">
+              <th className="sticky left-0 bg-panel-2 px-2.5 py-1.5 text-left font-semibold text-ink-3">
                 Phase
               </th>
               {phases.map((p) => (
                 <th
                   key={p.phase}
-                  className="px-2.5 py-1.5 text-center font-semibold text-[var(--color-ink)]"
+                  className="px-2.5 py-1.5 text-center font-semibold text-ink"
                 >
                   {p.phase}
                 </th>
@@ -119,9 +119,9 @@ export function PhaseStatusTable({ snapshot }: { snapshot: Snapshot }) {
             {ROWS.map((row, i) => (
               <tr
                 key={row.label}
-                className={i % 2 === 0 ? 'bg-[var(--color-panel-2)]/40' : ''}
+                className={i % 2 === 0 ? 'bg-panel-2/40' : ''}
               >
-                <td className="sticky left-0 bg-[inherit] px-2.5 py-1.5 text-[var(--color-ink-2)]">
+                <td className="sticky left-0 bg-[inherit] px-2.5 py-1.5 text-ink-2">
                   {row.label}
                 </td>
                 {phases.map((p) => (

@@ -36,14 +36,14 @@ function fmt(n: number, digits = 1) {
 
 function Tile(props: { label: string; value: string; unit?: string }) {
   return (
-    <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] px-3 py-2">
-      <div className="text-[10px] uppercase tracking-wider text-[var(--color-ink-3)]">
+    <div className="rounded-lg border border-line bg-panel-2 px-3 py-2">
+      <div className="text-[10px] uppercase tracking-wider text-ink-3">
         {props.label}
       </div>
-      <div className="text-lg font-semibold tabular text-[var(--color-ink)]">
+      <div className="text-lg font-semibold tabular text-ink">
         {props.value}
         {props.unit && (
-          <span className="ml-1 text-xs font-normal text-[var(--color-ink-3)]">{props.unit}</span>
+          <span className="ml-1 text-xs font-normal text-ink-3">{props.unit}</span>
         )}
       </div>
     </div>
@@ -52,7 +52,7 @@ function Tile(props: { label: string; value: string; unit?: string }) {
 
 function ReportError({ error }: { error: string }) {
   return (
-    <div className="rounded-md border border-[var(--color-offline)]/30 bg-[var(--color-offline)]/10 px-3 py-2 text-sm text-[var(--color-offline)]">
+    <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-sm text-offline">
       {error.includes('ATMS_DB_DSN')
         ? 'Hi-res capture is not enabled. Set ATMS_DB_DSN to record events for reports.'
         : error}
@@ -62,7 +62,7 @@ function ReportError({ error }: { error: string }) {
 
 function ReportEmpty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-10 text-center text-sm text-[var(--color-ink-3)]">{children}</div>
+    <div className="py-10 text-center text-sm text-ink-3">{children}</div>
   )
 }
 
@@ -83,7 +83,7 @@ function PillPicker({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-xs text-[var(--color-ink-3)]">{label}</span>
+      <span className="mr-1 text-xs text-ink-3">{label}</span>
       {options.map((p) => {
         const off = disabled.includes(p)
         return (
@@ -95,10 +95,10 @@ function PillPicker({
             onClick={() => onChange(p)}
             className={
               off
-                ? 'cursor-not-allowed rounded-md border border-[var(--color-line)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-3)] opacity-50'
+                ? 'cursor-not-allowed rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink-3 opacity-50'
                 : value === p
-                  ? 'rounded-md border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)]'
-                  : 'rounded-md border border-[var(--color-line-strong)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
+                  ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
+                  : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
             }
           >
             {p}
@@ -149,7 +149,7 @@ function TimeTicks({ times, xOf }: { times: number[]; xOf: (i: number) => number
 
 function LegendKey({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 text-[11px] text-[var(--color-ink-2)]">
+    <span className="flex items-center gap-1.5 text-[11px] text-ink-2">
       <span className="h-2.5 w-2.5 rounded-sm" style={{ background: color }} />
       {label}
     </span>
@@ -184,7 +184,7 @@ function SplitChart({ phase, splits }: { phase: number; splits: PhaseSplit[] }) 
 
   return (
     <div className="relative">
-      <div className="scroll-thin overflow-x-auto rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] p-2">
+      <div className="scroll-thin overflow-x-auto rounded-lg border border-line bg-panel-2 p-2">
         <svg width={width} height={height}>
           {yTicks.map((v, i) => (
             <g key={i}>
@@ -279,16 +279,16 @@ function SplitChart({ phase, splits }: { phase: number; splits: PhaseSplit[] }) 
       </div>
 
       {hover != null && splits[hover] && (
-        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-2.5 py-1.5 text-[11px] shadow-lg">
-          <div className="mb-0.5 font-semibold text-[var(--color-ink)]">
+        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 text-[11px] shadow-lg">
+          <div className="mb-0.5 font-semibold text-ink">
             {new Date(splits[hover].greenStart).toLocaleTimeString([], {
               hour12: false,
             })}
           </div>
-          <div className="tabular text-[var(--color-ink-2)]">
+          <div className="tabular text-ink-2">
             Green {fmt(splits[hover].green)}s · Yellow {fmt(splits[hover].yellow)}s
           </div>
-          <div className="tabular text-[var(--color-ink-3)]">
+          <div className="tabular text-ink-3">
             Cycle {splits[hover].cycle != null ? `${fmt(splits[hover].cycle)}s` : '-'}
           </div>
         </div>
@@ -298,7 +298,7 @@ function SplitChart({ phase, splits }: { phase: number; splits: PhaseSplit[] }) 
         <LegendKey color={SIGNAL_FILL.green} label="Green" />
         <LegendKey color={SIGNAL_FILL.yellow} label="Yellow" />
         <LegendKey color="var(--color-accent)" label="Cycle length" />
-        <span className="ml-auto text-[10px] text-[var(--color-ink-3)]">
+        <span className="ml-auto text-[10px] text-ink-3">
           Phase {phase} · seconds
         </span>
       </div>
@@ -407,7 +407,7 @@ function PcdChart({
 
   return (
     <div className="relative">
-      <div className="scroll-thin overflow-x-auto rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] p-2">
+      <div className="scroll-thin overflow-x-auto rounded-lg border border-line bg-panel-2 p-2">
         <svg width={width} height={height}>
           {yTicks.map((v, i) => (
             <g key={i}>
@@ -483,11 +483,11 @@ function PcdChart({
       </div>
 
       {hover != null && cycles[hover] && (
-        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-2.5 py-1.5 text-[11px] shadow-lg">
-          <div className="mb-0.5 font-semibold text-[var(--color-ink)]">
+        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 text-[11px] shadow-lg">
+          <div className="mb-0.5 font-semibold text-ink">
             {new Date(cycles[hover].cycleStart).toLocaleTimeString([], { hour12: false })}
           </div>
-          <div className="tabular text-[var(--color-ink-2)]">
+          <div className="tabular text-ink-2">
             Cycle {fmt(cycles[hover].length)}s · {cycles[hover].actuations.length} arrival
             {cycles[hover].actuations.length === 1 ? '' : 's'}
           </div>
@@ -498,11 +498,11 @@ function PcdChart({
         <LegendKey color={SIGNAL_FILL.green} label="Green" />
         <LegendKey color={SIGNAL_FILL.yellow} label="Yellow" />
         <LegendKey color={SIGNAL_FILL.red} label="Red" />
-        <span className="flex items-center gap-1.5 text-[11px] text-[var(--color-ink-2)]">
-          <span className="h-2.5 w-2.5 rounded-full border-[1.5px] border-[var(--color-accent)] bg-[var(--color-panel)]" />
+        <span className="flex items-center gap-1.5 text-[11px] text-ink-2">
+          <span className="h-2.5 w-2.5 rounded-full border-[1.5px] border-accent bg-panel" />
           Detector arrival
         </span>
-        <span className="ml-auto text-[10px] text-[var(--color-ink-3)]">
+        <span className="ml-auto text-[10px] text-ink-3">
           Phase {phase} · detector {channel} · seconds into cycle
         </span>
       </div>
@@ -656,15 +656,15 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
   }, [ix, id])
 
   return (
-    <div className="flex h-full w-full flex-col border-t border-[var(--color-line)] bg-[var(--color-panel)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--color-line)] px-4 py-3">
+    <div className="flex h-full w-full flex-col border-t border-line bg-panel">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="flex items-baseline gap-2">
-          <h2 className="text-base font-bold text-[var(--color-ink)]">ATSPM Reports</h2>
-          <span className="text-xs text-[var(--color-ink-3)]">{REPORT_LABEL[report]}</span>
+          <h2 className="text-base font-bold text-ink">ATSPM Reports</h2>
+          <span className="text-xs text-ink-3">{REPORT_LABEL[report]}</span>
         </div>
         <button
           onClick={onClose}
-          className="rounded-md p-1.5 text-[var(--color-ink-3)] hover:bg-[var(--color-panel-2)] hover:text-[var(--color-ink)]"
+          className="rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
           aria-label="Close"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -673,24 +673,24 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 border-b border-[var(--color-line)] px-4 py-2.5">
-        <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+      <div className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-2.5">
+        <label className="flex items-center gap-1.5 text-xs text-ink-2">
           Report
           <select
             value={report}
             onChange={(e) => setReport(e.target.value as ReportType)}
-            className="rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel-2)] px-2 py-1 text-xs text-[var(--color-ink)]"
+            className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
           >
             <option value="split">Split Monitor</option>
             <option value="pcd">Purdue Coordination Diagram</option>
           </select>
         </label>
-        <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+        <label className="flex items-center gap-1.5 text-xs text-ink-2">
           Intersection
           <select
             value={id ?? ''}
             onChange={(e) => setId(e.target.value || null)}
-            className="rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel-2)] px-2 py-1 text-xs text-[var(--color-ink)]"
+            className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
           >
             {ix.map((i) => (
               <option key={i.id} value={i.id}>
@@ -707,8 +707,8 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
               onClick={() => setPreset(m)}
               className={
                 preset === m
-                  ? 'rounded-md border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)]'
-                  : 'rounded-md border border-[var(--color-line-strong)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
+                  ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
+                  : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
               }
             >
               {m}m
@@ -724,8 +724,8 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
             }}
             className={
               preset === 'custom'
-                ? 'rounded-md border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)]'
-                : 'rounded-md border border-[var(--color-line-strong)] px-2.5 py-1 text-xs font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
+                ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
+                : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
             }
           >
             Custom
@@ -733,33 +733,33 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
         </div>
         {preset === 'custom' ? (
           <>
-            <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+            <label className="flex items-center gap-1.5 text-xs text-ink-2">
               From
               <input
                 type="datetime-local"
                 value={start}
                 max={end}
                 onChange={(e) => onStartChange(e.target.value)}
-                className="rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel-2)] px-2 py-1 text-xs text-[var(--color-ink)]"
+                className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
               />
             </label>
-            <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+            <label className="flex items-center gap-1.5 text-xs text-ink-2">
               To
               <input
                 type="datetime-local"
                 value={end}
                 min={start}
                 onChange={(e) => onEndChange(e.target.value)}
-                className="rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel-2)] px-2 py-1 text-xs text-[var(--color-ink)]"
+                className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
               />
             </label>
-            <span className="text-[10px] text-[var(--color-ink-3)]">
+            <span className="text-[10px] text-ink-3">
               Up to {MAX_RANGE_MINUTES} min per report
             </span>
           </>
         ) : (
-          <span className="flex items-center gap-1.5 text-[10px] text-[var(--color-ink-3)]">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-online)]" />
+          <span className="flex items-center gap-1.5 text-[10px] text-ink-3">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-online" />
             Live · last {preset} min
           </span>
         )}
@@ -767,15 +767,15 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
 
       <div className="scroll-thin flex-1 overflow-y-auto p-4">
         {id == null ? (
-          <div className="py-12 text-center text-sm text-[var(--color-ink-3)]">
+          <div className="py-12 text-center text-sm text-ink-3">
             No intersections available.
           </div>
         ) : rangeInvalid ? (
-          <div className="py-12 text-center text-sm text-[var(--color-ink-3)]">
+          <div className="py-12 text-center text-sm text-ink-3">
             Pick an end time after the start time.
           </div>
         ) : rangeTooLong ? (
-          <div className="py-12 text-center text-sm text-[var(--color-ink-3)]">
+          <div className="py-12 text-center text-sm text-ink-3">
             Range can't exceed {MAX_RANGE_MINUTES} minutes.
           </div>
         ) : report === 'split' ? (

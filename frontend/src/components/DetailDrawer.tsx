@@ -55,7 +55,7 @@ function ArmCountdown({ until }: { until: string }) {
     <span
       className={clsx(
         "tabular font-semibold",
-        left <= 30 && "animate-pulse text-[var(--color-offline)]",
+        left <= 30 && "animate-pulse text-offline",
       )}
     >
       {m}:{s}
@@ -123,7 +123,7 @@ function SignalsTab(props: {
 
   if (!snapshot) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--color-ink-3)]">
+      <div className="py-12 text-center text-sm text-ink-3">
         No signal data yet from this controller.
       </div>
     );
@@ -154,13 +154,13 @@ function SignalsTab(props: {
       <CoordMonitor snapshot={snapshot} />
 
       {/* Manual control: a labeled, explained safety switch, not jargon. */}
-      <div className="rounded-lg border border-[var(--color-line)] bg-[var(--color-panel-2)] p-4">
+      <div className="rounded-lg border border-line bg-panel-2 p-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-sm font-semibold text-[var(--color-ink)]">
+            <div className="text-sm font-semibold text-ink">
               Manual control
             </div>
-            <div className="mt-0.5 text-xs text-[var(--color-ink-2)]">
+            <div className="mt-0.5 text-xs text-ink-2">
               {enabled
                 ? "Enabled. Click phases above to select them, then hold or force off."
                 : "Read-only. Enable to send hold / force off to the physical controller."}
@@ -178,15 +178,15 @@ function SignalsTab(props: {
             className={clsx(
               "shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-40",
               enabled
-                ? "bg-[var(--color-degraded)] text-black hover:brightness-110"
-                : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                ? "bg-degraded text-black hover:brightness-110"
+                : "border border-line-strong text-ink-2 hover:bg-panel",
             )}
           >
             {enabled ? "Disable control" : "Enable control"}
           </button>
         </div>
         {enabled && (
-          <div className="mt-3 rounded-md border border-[var(--color-degraded)]/30 bg-[var(--color-degraded)]/10 px-3 py-2 text-xs text-[var(--color-degraded)]">
+          <div className="mt-3 rounded-md border border-degraded/30 bg-degraded/10 px-3 py-2 text-xs text-degraded">
             Live control is enabled. Holds and force-offs auto-clear when you
             disable it, the link drops, or when the timer runs out
             {props.control?.armed_until && (
@@ -199,9 +199,9 @@ function SignalsTab(props: {
           </div>
         )}
         {enabled && (
-          <div className="mt-3 border-t border-[var(--color-line)] pt-3">
+          <div className="mt-3 border-t border-line pt-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-[var(--color-ink-2)]">
+              <span className="text-xs text-ink-2">
                 {selectedPhases.length === 0
                   ? "Click one phase, or a concurrent pair, on the diagram."
                   : `Selected: ${selectedPhases.map((p) => `Φ${p}`).join(" + ")}`}
@@ -217,8 +217,8 @@ function SignalsTab(props: {
                 className={clsx(
                   "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-40",
                   selectionAllHeld
-                    ? "bg-[var(--color-degraded)] text-black hover:brightness-110"
-                    : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                    ? "bg-degraded text-black hover:brightness-110"
+                    : "border border-line-strong text-ink-2 hover:bg-panel",
                 )}
               >
                 {selectionAllHeld ? "Release hold" : "Hold"}
@@ -238,8 +238,8 @@ function SignalsTab(props: {
                 className={clsx(
                   "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-40",
                   selectionAllForcedOff
-                    ? "bg-[var(--color-offline)] text-black hover:brightness-110"
-                    : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                    ? "bg-offline text-black hover:brightness-110"
+                    : "border border-line-strong text-ink-2 hover:bg-panel",
                 )}
               >
                 {selectionAllForcedOff ? "Release force off" : "Force off"}
@@ -248,14 +248,14 @@ function SignalsTab(props: {
                 <button
                   type="button"
                   onClick={() => setSelected(new Set())}
-                  className="rounded-md px-2 py-1.5 text-xs text-[var(--color-ink-3)] hover:text-[var(--color-ink)]"
+                  className="rounded-md px-2 py-1.5 text-xs text-ink-3 hover:text-ink"
                 >
                   Clear
                 </button>
               )}
             </div>
             {selectedPhases.length > 1 && !selectionLegal && (
-              <div className="mt-2 text-[11px] text-[var(--color-offline)]">
+              <div className="mt-2 text-[11px] text-offline">
                 These phases cannot run concurrently on this intersection;
                 pick phases from the same barrier column instead.
               </div>
@@ -263,19 +263,19 @@ function SignalsTab(props: {
           </div>
         )}
         {enabled && (
-          <details className="mt-3 border-t border-[var(--color-line)] pt-3">
-            <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+          <details className="mt-3 border-t border-line pt-3">
+            <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-wider text-ink-3">
               Other controls
             </summary>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-2)]">
+              <label className="flex items-center gap-1.5 text-xs text-ink-2">
                 Phase
                 <input
                   type="number"
                   min={1}
                   value={phaseInput}
                   onChange={(e) => setPhaseInput(e.target.value)}
-                  className="w-14 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-panel)] px-2 py-1 text-xs text-[var(--color-ink)]"
+                  className="w-14 rounded-md border border-line-strong bg-panel px-2 py-1 text-xs text-ink"
                 />
               </label>
               <button
@@ -294,8 +294,8 @@ function SignalsTab(props: {
                 className={clsx(
                   "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-40",
                   forcedPhase === phaseNum
-                    ? "bg-[var(--color-degraded)] text-black hover:brightness-110"
-                    : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                    ? "bg-degraded text-black hover:brightness-110"
+                    : "border border-line-strong text-ink-2 hover:bg-panel",
                 )}
               >
                 {forcedPhase === phaseNum ? "Release force" : "Force phase to serve"}
@@ -311,8 +311,8 @@ function SignalsTab(props: {
                 className={clsx(
                   "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-40",
                   vehCalled
-                    ? "bg-[var(--color-degraded)] text-black hover:brightness-110"
-                    : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                    ? "bg-degraded text-black hover:brightness-110"
+                    : "border border-line-strong text-ink-2 hover:bg-panel",
                 )}
               >
                 {vehCalled ? "Clear veh call" : "Veh call"}
@@ -328,14 +328,14 @@ function SignalsTab(props: {
                 className={clsx(
                   "rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-40",
                   pedCalled
-                    ? "bg-[var(--color-degraded)] text-black hover:brightness-110"
-                    : "border border-[var(--color-line-strong)] text-[var(--color-ink-2)] hover:bg-[var(--color-panel)]",
+                    ? "bg-degraded text-black hover:brightness-110"
+                    : "border border-line-strong text-ink-2 hover:bg-panel",
                 )}
               >
                 {pedCalled ? "Clear ped call" : "Ped call"}
               </button>
               {forcedPhase != null && (
-                <span className="text-[11px] text-[var(--color-ink-3)]">
+                <span className="text-[11px] text-ink-3">
                   Phase {forcedPhase} forced; all others in its ring are omitted.
                 </span>
               )}
@@ -343,13 +343,13 @@ function SignalsTab(props: {
           </details>
         )}
         {error && (
-          <div className="mt-3 rounded-md border border-[var(--color-offline)]/30 bg-[var(--color-offline)]/10 px-3 py-2 text-xs text-[var(--color-offline)]">
+          <div className="mt-3 rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-xs text-offline">
             {error}
           </div>
         )}
       </div>
 
-      <div className="tabular flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--color-ink-3)]">
+      <div className="tabular flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-3">
         <span>poll {snapshot.poll_latency_ms} ms</span>
         <span>updated {Math.max(0, (Date.now() - new Date(snapshot.ts).getTime()) / 1000).toFixed(1)}s ago</span>
         <span>
@@ -381,8 +381,8 @@ export function DetailDrawer(props: {
   ];
 
   return (
-    <aside className="flex h-full w-full flex-col border-l border-[var(--color-line)] bg-[var(--color-panel)] sm:w-[440px]">
-      <div className="flex items-start justify-between gap-3 border-b border-[var(--color-line)] px-4 py-3">
+    <aside className="flex h-full w-full flex-col border-l border-line bg-panel sm:w-[440px]">
+      <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <h2
@@ -393,14 +393,14 @@ export function DetailDrawer(props: {
             </h2>
             <StatusPill state={info.connection} />
           </div>
-          <div className="mt-0.5 truncate text-[11px] text-[var(--color-ink-3)]">
+          <div className="mt-0.5 truncate text-[11px] text-ink-3">
             {info.static?.sys_descr ?? info.id}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <button
             onClick={onEdit}
-            className="rounded-md p-1.5 text-[var(--color-ink-3)] hover:bg-[var(--color-panel-2)] hover:text-[var(--color-ink)]"
+            className="rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
             aria-label="Edit configuration"
             title="Edit configuration"
           >
@@ -416,7 +416,7 @@ export function DetailDrawer(props: {
           </button>
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-[var(--color-ink-3)] hover:bg-[var(--color-panel-2)] hover:text-[var(--color-ink)]"
+            className="rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
             aria-label="Close"
           >
             <svg
@@ -432,7 +432,7 @@ export function DetailDrawer(props: {
         </div>
       </div>
 
-      <div className="flex gap-1 border-b border-[var(--color-line)] px-3 pt-2">
+      <div className="flex gap-1 border-b border-line px-3 pt-2">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -440,8 +440,8 @@ export function DetailDrawer(props: {
             className={clsx(
               "rounded-t-md px-3 py-2 text-sm font-medium transition-colors",
               tab === t.id
-                ? "border-b-2 border-[var(--color-accent)] text-[var(--color-ink)]"
-                : "text-[var(--color-ink-3)] hover:text-[var(--color-ink-2)]",
+                ? "border-b-2 border-accent text-ink"
+                : "text-ink-3 hover:text-ink-2",
             )}
           >
             {t.label}

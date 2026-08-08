@@ -42,18 +42,18 @@ function PhaseCell({
       className={clsx(
         'relative flex flex-1 flex-col items-center justify-center gap-1 rounded-lg border py-2 transition-all',
         selected
-          ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/10 ring-1 ring-[var(--color-accent)]'
+          ? 'border-accent bg-accent/10 ring-1 ring-accent'
           : serving
-            ? 'border-[var(--color-line-strong)] bg-[var(--color-panel-2)]'
-            : 'border-[var(--color-line)] bg-[var(--color-panel)]/40',
+            ? 'border-line-strong bg-panel-2'
+            : 'border-line bg-panel/40',
         p.signal === 'dark' && 'opacity-40',
         clickable
-          ? 'cursor-pointer hover:border-[var(--color-accent)] hover:bg-[var(--color-panel-2)]'
+          ? 'cursor-pointer hover:border-accent hover:bg-panel-2'
           : 'cursor-default',
       )}
     >
       {p.next && (
-        <span className="absolute -top-1.5 left-2 rounded-full bg-[var(--color-accent)] px-1.5 text-[9px] font-bold text-black">
+        <span className="absolute -top-1.5 left-2 rounded-full bg-accent px-1.5 text-[9px] font-bold text-black">
           NEXT
         </span>
       )}
@@ -62,8 +62,8 @@ function PhaseCell({
           className={clsx(
             'absolute -top-1.5 right-2 rounded-full px-1.5 text-[9px] font-bold',
             forcedOff
-              ? 'bg-[var(--color-offline)] text-black'
-              : 'bg-[var(--color-degraded)] text-black',
+              ? 'bg-offline text-black'
+              : 'bg-degraded text-black',
           )}
         >
           {forcedOff ? 'OFF' : 'HOLD'}
@@ -80,7 +80,7 @@ function PhaseCell({
         <span
           className={clsx(
             'text-sm font-semibold',
-            serving ? 'text-[var(--color-ink)]' : 'text-[var(--color-ink-2)]',
+            serving ? 'text-ink' : 'text-ink-2',
           )}
         >
           {'Φ'}
@@ -97,7 +97,7 @@ function PhaseCell({
           </span>
         )}
         {p.veh_call && (
-          <span className="rounded bg-[var(--color-accent)]/25 px-1 text-[9px] font-bold text-[var(--color-accent)]">
+          <span className="rounded bg-accent/25 px-1 text-[9px] font-bold text-accent">
             V
           </span>
         )}
@@ -126,7 +126,7 @@ export function RingDiagram({
 
   if (rings.length === 0) {
     return (
-      <div className="py-8 text-center text-sm text-[var(--color-ink-3)]">
+      <div className="py-8 text-center text-sm text-ink-3">
         Ring configuration not available from this controller.
       </div>
     )
@@ -136,15 +136,15 @@ export function RingDiagram({
 
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
-        Ring &amp; barrier {armed && <span className="ml-1 text-[var(--color-degraded)]">· control live, click phases to select</span>}
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        Ring &amp; barrier {armed && <span className="ml-1 text-degraded">· control live, click phases to select</span>}
       </h3>
       <div className="flex gap-1.5">
         <div className="flex w-10 flex-col justify-around pt-5">
           {rings.map((r) => (
             <div
               key={r.ring}
-              className="flex h-14 items-center text-[11px] font-semibold text-[var(--color-ink-3)]"
+              className="flex h-14 items-center text-[11px] font-semibold text-ink-3"
             >
               R{r.ring}
             </div>
@@ -157,10 +157,10 @@ export function RingDiagram({
               className={clsx(
                 'flex-1 px-1.5',
                 bi < columns.length - 1 &&
-                  'border-r-2 border-dashed border-[var(--color-line-strong)]',
+                  'border-r-2 border-dashed border-line-strong',
               )}
             >
-              <div className="pb-1 text-center text-[9px] font-semibold uppercase tracking-wider text-[var(--color-ink-3)]">
+              <div className="pb-1 text-center text-[9px] font-semibold uppercase tracking-wider text-ink-3">
                 Barrier {bi + 1}
               </div>
               {rings.map((r) => {
@@ -189,14 +189,14 @@ export function RingDiagram({
           ))}
         </div>
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[var(--color-ink-3)]">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-ink-3">
         <Dot c={FILL.green} l="green" />
         <Dot c={FILL.yellow} l="yellow" />
         <Dot c={FILL.red} l="red" />
         <span>V vehicle call</span>
         <span>P ped call</span>
-        <span className="text-[var(--color-degraded)]">HOLD held</span>
-        <span className="text-[var(--color-offline)]">OFF forced off</span>
+        <span className="text-degraded">HOLD held</span>
+        <span className="text-offline">OFF forced off</span>
       </div>
     </section>
   )
