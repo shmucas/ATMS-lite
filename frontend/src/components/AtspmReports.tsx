@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import { useEffect, useMemo, useState } from 'react'
 import { SIGNAL_FILL } from '../lib/phaseColors'
 import { useHiresEvents } from '../lib/useHiresEvents'
@@ -16,12 +17,21 @@ import {
   type PcdCycle,
 } from '../lib/purdueCoordination'
 import type { StreamState } from '../lib/stream'
+import { CloseButton, EmptyState, PanelHeader } from './ui'
 
 const MARGIN = { top: 16, right: 20, bottom: 30, left: 40 }
 const PLOT_HEIGHT = 240
 const BAR_SLOT = 30 // px of horizontal room per cycle
 const BAR_WIDTH = 16
 const MAX_RANGE_MINUTES = 60
+
+/* The window presets read as one segmented control, so they share a shape
+   and differ only in whether they are the chosen one. */
+const SEGMENT =
+  'rounded-md border px-2.5 py-1 text-xs transition-colors duration-100 active:scale-[0.97]'
+const SEGMENT_ON = 'border-accent bg-accent/10 font-semibold text-accent'
+const SEGMENT_OFF =
+  'border-line-strong font-medium text-ink-2 hover:bg-panel-2 hover:text-ink'
 
 /* `datetime-local` inputs want and return local wall-clock time with no
    timezone, so Date's own ISO formatter (always UTC) can't round-trip it. */
@@ -37,7 +47,7 @@ function fmt(n: number, digits = 1) {
 function Tile(props: { label: string; value: string; unit?: string }) {
   return (
     <div className="rounded-lg border border-line bg-panel-2 px-3 py-2">
-      <div className="text-[10px] uppercase tracking-wider text-ink-3">
+      <div className="section-label">
         {props.label}
       </div>
       <div className="text-lg font-semibold tabular text-ink">
@@ -93,13 +103,14 @@ function PillPicker({
             disabled={off}
             title={off ? disabledTitle : undefined}
             onClick={() => onChange(p)}
-            className={
+            className={clsx(
+              SEGMENT,
               off
-                ? 'cursor-not-allowed rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink-3 opacity-50'
+                ? 'cursor-not-allowed border-line font-medium text-ink-3 opacity-50'
                 : value === p
-                  ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
-                  : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
-            }
+                  ? SEGMENT_ON
+                  : SEGMENT_OFF,
+            )}
           >
             {p}
           </button>
@@ -149,7 +160,7 @@ function TimeTicks({ times, xOf }: { times: number[]; xOf: (i: number) => number
 
 function LegendKey({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 text-[11px] text-ink-2">
+    <span className="fine flex items-center gap-1.5 text-ink-2">
       <span className="h-2.5 w-2.5 rounded-sm" style={{ background: color }} />
       {label}
     </span>
@@ -279,7 +290,7 @@ function SplitChart({ phase, splits }: { phase: number; splits: PhaseSplit[] }) 
       </div>
 
       {hover != null && splits[hover] && (
-        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 text-[11px] shadow-lg">
+        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 fine shadow-raised">
           <div className="mb-0.5 font-semibold text-ink">
             {new Date(splits[hover].greenStart).toLocaleTimeString([], {
               hour12: false,
@@ -298,7 +309,7 @@ function SplitChart({ phase, splits }: { phase: number; splits: PhaseSplit[] }) 
         <LegendKey color={SIGNAL_FILL.green} label="Green" />
         <LegendKey color={SIGNAL_FILL.yellow} label="Yellow" />
         <LegendKey color="var(--color-accent)" label="Cycle length" />
-        <span className="ml-auto text-[10px] text-ink-3">
+        <span className="fine ml-auto text-ink-3">
           Phase {phase} · seconds
         </span>
       </div>
@@ -483,7 +494,7 @@ function PcdChart({
       </div>
 
       {hover != null && cycles[hover] && (
-        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 text-[11px] shadow-lg">
+        <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-line-strong bg-panel px-2.5 py-1.5 fine shadow-raised">
           <div className="mb-0.5 font-semibold text-ink">
             {new Date(cycles[hover].cycleStart).toLocaleTimeString([], { hour12: false })}
           </div>
@@ -498,11 +509,11 @@ function PcdChart({
         <LegendKey color={SIGNAL_FILL.green} label="Green" />
         <LegendKey color={SIGNAL_FILL.yellow} label="Yellow" />
         <LegendKey color={SIGNAL_FILL.red} label="Red" />
-        <span className="flex items-center gap-1.5 text-[11px] text-ink-2">
+        <span className="fine flex items-center gap-1.5 text-ink-2">
           <span className="h-2.5 w-2.5 rounded-full border-[1.5px] border-accent bg-panel" />
           Detector arrival
         </span>
-        <span className="ml-auto text-[10px] text-ink-3">
+        <span className="fine ml-auto text-ink-3">
           Phase {phase} · detector {channel} · seconds into cycle
         </span>
       </div>
@@ -656,22 +667,12 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
   }, [ix, id])
 
   return (
-    <div className="flex h-full w-full flex-col border-t border-line bg-panel">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-base font-bold text-ink">ATSPM Reports</h2>
-          <span className="text-xs text-ink-3">{REPORT_LABEL[report]}</span>
-        </div>
-        <button
-          onClick={onClose}
-          className="rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
-          aria-label="Close"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+    <div className="flex h-full w-full flex-col bg-panel">
+      <PanelHeader
+        title="ATSPM Reports"
+        badge={<span className="text-xs text-ink-3">{REPORT_LABEL[report]}</span>}
+        actions={<CloseButton onClick={onClose} />}
+      />
 
       <div className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-2.5">
         <label className="flex items-center gap-1.5 text-xs text-ink-2">
@@ -679,7 +680,7 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
           <select
             value={report}
             onChange={(e) => setReport(e.target.value as ReportType)}
-            className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+            className="input px-2 py-1 text-xs"
           >
             <option value="split">Split Monitor</option>
             <option value="pcd">Purdue Coordination Diagram</option>
@@ -690,7 +691,7 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
           <select
             value={id ?? ''}
             onChange={(e) => setId(e.target.value || null)}
-            className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+            className="input px-2 py-1 text-xs"
           >
             {ix.map((i) => (
               <option key={i.id} value={i.id}>
@@ -699,17 +700,13 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
             ))}
           </select>
         </label>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           {LIVE_PRESETS.map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setPreset(m)}
-              className={
-                preset === m
-                  ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
-                  : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
-              }
+              className={clsx(SEGMENT, preset === m ? SEGMENT_ON : SEGMENT_OFF)}
             >
               {m}m
             </button>
@@ -722,11 +719,7 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
               setEnd(toLocalInputValue(endDate))
               setPreset('custom')
             }}
-            className={
-              preset === 'custom'
-                ? 'rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent'
-                : 'rounded-md border border-line-strong px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-panel-2'
-            }
+            className={clsx(SEGMENT, preset === 'custom' ? SEGMENT_ON : SEGMENT_OFF)}
           >
             Custom
           </button>
@@ -740,7 +733,7 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
                 value={start}
                 max={end}
                 onChange={(e) => onStartChange(e.target.value)}
-                className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+                className="input px-2 py-1 text-xs"
               />
             </label>
             <label className="flex items-center gap-1.5 text-xs text-ink-2">
@@ -750,15 +743,15 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
                 value={end}
                 min={start}
                 onChange={(e) => onEndChange(e.target.value)}
-                className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+                className="input px-2 py-1 text-xs"
               />
             </label>
-            <span className="text-[10px] text-ink-3">
+            <span className="fine text-ink-3">
               Up to {MAX_RANGE_MINUTES} min per report
             </span>
           </>
         ) : (
-          <span className="flex items-center gap-1.5 text-[10px] text-ink-3">
+          <span className="fine flex items-center gap-1.5 text-ink-3">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-online" />
             Live · last {preset} min
           </span>
@@ -767,17 +760,13 @@ export function AtspmReports(props: { stream: StreamState; onClose: () => void }
 
       <div className="scroll-thin flex-1 overflow-y-auto p-4">
         {id == null ? (
-          <div className="py-12 text-center text-sm text-ink-3">
-            No intersections available.
-          </div>
+          <EmptyState>No intersections available.</EmptyState>
         ) : rangeInvalid ? (
-          <div className="py-12 text-center text-sm text-ink-3">
-            Pick an end time after the start time.
-          </div>
+          <EmptyState>Pick an end time after the start time.</EmptyState>
         ) : rangeTooLong ? (
-          <div className="py-12 text-center text-sm text-ink-3">
+          <EmptyState>
             Range can't exceed {MAX_RANGE_MINUTES} minutes.
-          </div>
+          </EmptyState>
         ) : report === 'split' ? (
           <SplitMonitor
             id={id}

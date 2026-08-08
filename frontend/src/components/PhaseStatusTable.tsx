@@ -95,7 +95,7 @@ export function PhaseStatusTable({ snapshot }: { snapshot: Snapshot }) {
 
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+      <h3 className="section-label mb-2">
         Phase &amp; call status
       </h3>
       <div className="scroll-thin overflow-x-auto rounded-lg border border-line">

@@ -7,10 +7,16 @@ import {
   suggestPhase,
 } from '../lib/movements'
 import type { Approach, IntersectionInfo, LaneKind, Movement, Snapshot } from '../types'
+import { Button, EmptyState, IconButton, Notice } from './ui'
 import { IntersectionMiniMap } from './IntersectionMiniMap'
 
 const APPROACHES: Approach[] = ['NB', 'SB', 'EB', 'WB']
 const LANE_KINDS: LaneKind[] = ['left', 'through', 'right']
+/* Shape shared by the small stepper buttons: the heading nudges, rotate-all,
+   and the add-lane control. */
+const NUDGE_CLASS =
+  'fine rounded-md border border-line-strong px-1.5 py-1 font-semibold text-ink-2 transition-colors duration-100 hover:bg-panel hover:text-ink active:scale-[0.94]'
+
 const NUDGES = [-15, -5, 5, 15]
 
 function normalizeHeading(deg: number) {
@@ -63,7 +69,6 @@ function MovementCard({
           />
           <select
             className="input"
-            style={{ width: 'auto' }}
             value={movement.approach}
             onChange={(e) => setApproach(e.target.value as Approach)}
           >
@@ -74,27 +79,25 @@ function MovementCard({
             ))}
           </select>
         </div>
-        <button
-          type="button"
+        <IconButton
+          label="Remove movement"
           onClick={onRemove}
-          className="shrink-0 rounded-md p-1 text-ink-3 hover:bg-panel hover:text-offline"
-          aria-label="Remove movement"
+          className="shrink-0 hover:text-offline"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
-        </button>
+        </IconButton>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
+        <span className="section-label">
           Lanes
         </span>
         {movement.lanes.map((kind, i) => (
           <div key={i} className="flex items-center gap-0.5">
             <select
               className="input"
-              style={{ width: 'auto' }}
               value={kind}
               onChange={(e) => setLane(i, e.target.value as LaneKind)}
             >
@@ -108,7 +111,7 @@ function MovementCard({
               <button
                 type="button"
                 onClick={() => removeLane(i)}
-                className="px-1 text-sm text-ink-3 hover:text-offline"
+                className="rounded px-1 text-sm leading-none text-ink-3 transition-colors hover:text-offline"
                 aria-label="Remove lane"
               >
                 ×
@@ -119,7 +122,7 @@ function MovementCard({
         <button
           type="button"
           onClick={addLane}
-          className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
+          className={NUDGE_CLASS}
         >
           + Lane
         </button>
@@ -135,10 +138,10 @@ function MovementCard({
             onChange={(e) =>
               onChange({ ...movement, phase: Math.max(1, parseInt(e.target.value, 10) || 1) })
             }
-            className="w-14 rounded-md border border-line-strong bg-panel px-2 py-1 text-xs text-ink"
+            className="input w-16 px-2 py-1 text-xs"
           />
         </label>
-        <span className="tabular text-[10px] text-ink-3">
+        <span className="tabular fine text-ink-3">
           {movement.lat.toFixed(5)}, {movement.lon.toFixed(5)}
         </span>
       </div>
@@ -147,7 +150,7 @@ function MovementCard({
           mini map above - the auto-placed compass heading is just a
           starting point, real intersections rarely sit dead on N/E/S/W. */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
+        <span className="section-label">
           Heading
         </span>
         <input
@@ -158,16 +161,16 @@ function MovementCard({
           onChange={(e) =>
             onChange({ ...movement, heading: normalizeHeading(parseInt(e.target.value, 10) || 0) })
           }
-          className="w-16 rounded-md border border-line-strong bg-panel px-2 py-1 text-xs text-ink"
+          className="input w-16 px-2 py-1 text-xs"
         />
-        <span className="text-[10px] text-ink-3">°</span>
+        <span className="fine text-ink-3">°</span>
         <div className="ml-1 flex items-center gap-1">
           {NUDGES.map((n) => (
             <button
               key={n}
               type="button"
               onClick={() => onChange({ ...movement, heading: normalizeHeading(movement.heading + n) })}
-              className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
+              className={NUDGE_CLASS}
             >
               {n > 0 ? `+${n}°` : `${n}°`}
             </button>
@@ -201,9 +204,9 @@ export function MovementsPanel(props: {
 
   if (info.lat == null || info.lon == null) {
     return (
-      <div className="py-8 text-center text-sm text-ink-3">
+      <EmptyState>
         Pin this intersection on the map before configuring lane movements.
-      </div>
+      </EmptyState>
     )
   }
 
@@ -243,7 +246,7 @@ export function MovementsPanel(props: {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label mb-2">
           Lane movements
         </h3>
         {draft.length > 0 ? (
@@ -256,17 +259,17 @@ export function MovementsPanel(props: {
             onDragMovement={dragMovement}
           />
         ) : (
-          <div className="rounded-lg border border-dashed border-line-strong py-8 text-center text-xs text-ink-3">
+          <div className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-xs text-ink-3">
             No movements yet. Add one below to place a lane-use arrow.
           </div>
         )}
-        <div className="mt-1.5 text-[10px] text-ink-3">
+        <div className="fine mt-1.5 text-ink-3">
           Drag an arrow on the satellite view to reposition it; use Heading below to rotate it onto
           the real lane.
         </div>
         {draft.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md border border-line bg-panel-2 px-2.5 py-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">
+            <span className="section-label">
               Rotate all
             </span>
             {NUDGES.map((n) => (
@@ -274,25 +277,21 @@ export function MovementsPanel(props: {
                 key={n}
                 type="button"
                 onClick={() => rotateAll(n)}
-                className="rounded-md border border-line-strong px-1.5 py-1 text-[10px] font-semibold text-ink-2 hover:bg-panel"
+                className={NUDGE_CLASS}
               >
                 {n > 0 ? `+${n}°` : `${n}°`}
               </button>
             ))}
-            <span className="text-[10px] text-ink-3">
+            <span className="fine text-ink-3">
               nudges every arrow together - use this if the whole intersection is skewed off compass
             </span>
           </div>
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={addMovement}
-        className="w-full rounded-md border border-line-strong px-2.5 py-1.5 text-xs font-semibold text-ink-2 hover:bg-panel-2"
-      >
+      <Button onClick={addMovement} className="w-full">
         + Add movement
-      </button>
+      </Button>
 
       <div className="space-y-3">
         {draft.map((m) => (
@@ -308,29 +307,20 @@ export function MovementsPanel(props: {
         ))}
       </div>
 
-      {error && (
-        <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-xs text-offline">
-          {error}
-        </div>
-      )}
+      {error && <Notice>{error}</Notice>}
 
       <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
-        <button
-          type="button"
-          disabled={!dirty || saving}
-          onClick={onDiscard}
-          className="rounded-lg border border-line-strong px-3.5 py-2 text-xs font-semibold text-ink-2 hover:bg-panel-2 disabled:opacity-40"
-        >
+        <Button size="md" disabled={!dirty || saving} onClick={onDiscard}>
           Discard
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          size="md"
+          variant="primary"
           disabled={!dirty || saving}
           onClick={onSave}
-          className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-black hover:brightness-110 disabled:opacity-40"
         >
           {saving ? 'Saving…' : 'Save movements'}
-        </button>
+        </Button>
       </div>
     </div>
   )

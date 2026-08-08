@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet'
 import type { StreamState } from '../lib/stream'
 import type { Connection, IntersectionInfo, Snapshot } from '../types'
+import { Button } from './ui'
 
 const STATUS: Record<Connection, string> = {
   connected: 'var(--color-online)',
@@ -48,8 +49,8 @@ function BaseLayerControl(props: {
             onClick={() => props.onChange(l)}
             className={
               props.layer === l
-                ? 'px-3 py-1.5 bg-accent/15 text-accent'
-                : 'px-3 py-1.5 text-ink-2 hover:bg-panel-2'
+                ? 'bg-accent/15 px-3 py-1.5 text-accent'
+                : 'px-3 py-1.5 text-ink-2 transition-colors duration-100 hover:bg-panel-2 hover:text-ink'
             }
           >
             {l === 'street' ? 'Street' : 'Satellite'}
@@ -159,13 +160,13 @@ function MapContextMenu({
 
   return (
     <div
-      className="absolute z-[900] min-w-[180px] rounded-lg border border-line-strong bg-panel py-1 text-sm shadow-xl"
+      className="material absolute z-[900] min-w-[190px] rounded-xl border border-line-strong py-1 text-sm shadow-overlay"
       style={{ left: menu.x, top: menu.y }}
       onContextMenu={(e) => e.preventDefault()}
     >
       <button
         type="button"
-        className="block w-full px-3.5 py-2 text-left text-ink hover:bg-panel-2"
+        className="block w-full px-3.5 py-2 text-left text-ink transition-colors duration-100 hover:bg-panel-2"
         onMouseDown={(e) => {
           // Leaflet's own "click" listener sits on the map container between
           // this button and the document root, so it fires (and closes the
@@ -194,13 +195,13 @@ function MarkerContextMenu({
 }) {
   return (
     <div
-      className="absolute z-[900] min-w-[180px] rounded-lg border border-line-strong bg-panel py-1 text-sm shadow-xl"
+      className="material absolute z-[900] min-w-[190px] rounded-xl border border-line-strong py-1 text-sm shadow-overlay"
       style={{ left: menu.x, top: menu.y }}
       onContextMenu={(e) => e.preventDefault()}
     >
       <button
         type="button"
-        className="block w-full px-3.5 py-2 text-left text-offline hover:bg-panel-2"
+        className="block w-full px-3.5 py-2 text-left text-offline transition-colors duration-100 hover:bg-offline/10"
         onMouseDown={(e) => {
           // Same propagation issue as MapContextMenu: stop the click from
           // reaching Leaflet's map click listener before it closes the menu.
@@ -290,26 +291,16 @@ function DropPin({
         />
       )}
       <div className="absolute inset-x-0 top-3 z-[900] flex justify-center">
-        <div className="flex items-center gap-2 rounded-lg border border-line-strong bg-panel px-3 py-2 text-xs shadow-xl">
+        <div className="material enter-fade flex items-center gap-2 rounded-xl border border-line-strong px-3 py-2 text-xs shadow-overlay">
           <span className="text-ink-2">
             {placed ? 'Drag the pin to fine-tune it' : 'Click the map to drop the pin'}
           </span>
           {placed && (
-            <button
-              type="button"
-              className="rounded-md bg-accent px-3 py-1.5 font-semibold text-black hover:brightness-110"
-              onClick={() => onConfirm(placed.lat, placed.lng)}
-            >
+            <Button variant="primary" onClick={() => onConfirm(placed.lat, placed.lng)}>
               Place pin here
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
-            className="rounded-md border border-line-strong px-3 py-1.5 font-semibold text-ink-2 hover:bg-panel-2"
-            onClick={onCancel}
-          >
-            Cancel
-          </button>
+          <Button onClick={onCancel}>Cancel</Button>
         </div>
       </div>
     </>

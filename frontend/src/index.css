@@ -95,8 +95,11 @@ h3 {
   border-radius: 0.375rem;
 }
 
+/* No width here on purpose. `.input` is unlayered, so a width declared in
+   it would beat any Tailwind w-* utility regardless of source order, and
+   the narrow numeric fields would all stretch. Callers set their own
+   width; the full-width form fields ask for w-full. */
 .input {
-  width: 100%;
   border-radius: 0.5rem;
   border: 1px solid var(--color-line-strong);
   background: var(--color-panel-2);

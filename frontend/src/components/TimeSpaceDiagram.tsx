@@ -3,6 +3,7 @@ import { intersectionsApi, type HiresEvent } from '../lib/intersections'
 import { SIGNAL_FILL } from '../lib/phaseColors'
 import { oppositeApproach, progressionLines, reconstructIntervals, resolveCorridorPhase } from '../lib/timespace'
 import type { StreamState } from '../lib/stream'
+import { Button, CloseButton, EmptyState, Notice, PanelHeader } from './ui'
 import type { Approach, IntersectionInfo } from '../types'
 
 const REFRESH_MS = 5000
@@ -106,23 +107,18 @@ function CorridorChart(props: {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label">
           Corridor: {name}
           {travelDirection && <span className="ml-2 normal-case text-ink-2">({travelDirection})</span>}
         </h3>
         {direction && (
-          <button
-            onClick={() => setReversed((r) => !r)}
-            className="rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-[11px] text-ink-2 hover:text-ink"
-          >
+          <Button onClick={() => setReversed((r) => !r)}>
             Flip to {oppositeApproach(travelDirection ?? direction)}
-          </button>
+          </Button>
         )}
       </div>
       {error && (
-        <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-xs text-offline">
-          {error}
-        </div>
+        <Notice>{error}</Notice>
       )}
       <div className="scroll-thin overflow-x-auto rounded-lg border border-line bg-panel-2 p-2">
         <svg width={width} height={height}>
@@ -229,19 +225,11 @@ export function TimeSpaceDiagram(props: { stream: StreamState; onClose: () => vo
   const corridors = groupCorridors(stream.intersections)
 
   return (
-    <div className="flex h-full w-full flex-col border-t border-line bg-panel">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <h2 className="text-base font-bold text-ink">Time-space diagram</h2>
-        <button
-          onClick={onClose}
-          className="rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
-          aria-label="Close"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+    <div className="flex h-full w-full flex-col bg-panel">
+      <PanelHeader
+        title="Time-space diagram"
+        actions={<CloseButton onClick={onClose} />}
+      />
 
       <div className="flex flex-wrap items-center gap-4 border-b border-line px-4 py-2.5">
         <label className="flex items-center gap-1.5 text-xs text-ink-2">
@@ -252,7 +240,7 @@ export function TimeSpaceDiagram(props: { stream: StreamState; onClose: () => vo
             max={60}
             value={minutes}
             onChange={(e) => setMinutes(Math.max(1, Math.min(60, parseInt(e.target.value, 10) || 1)))}
-            className="w-14 rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+            className="input w-16 px-2 py-1 text-xs"
           />
           min
         </label>
@@ -263,7 +251,7 @@ export function TimeSpaceDiagram(props: { stream: StreamState; onClose: () => vo
             min={0}
             value={speedMph}
             onChange={(e) => setSpeedMph(Math.max(0, parseInt(e.target.value, 10) || 0))}
-            className="w-14 rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+            className="input w-16 px-2 py-1 text-xs"
           />
           mph
         </label>
@@ -274,7 +262,7 @@ export function TimeSpaceDiagram(props: { stream: StreamState; onClose: () => vo
             min={1}
             value={cycleLengthS}
             onChange={(e) => setCycleLengthS(Math.max(1, parseInt(e.target.value, 10) || 1))}
-            className="w-16 rounded-md border border-line-strong bg-panel-2 px-2 py-1 text-xs text-ink"
+            className="input w-16 px-2 py-1 text-xs"
           />
           s
         </label>
@@ -282,9 +270,9 @@ export function TimeSpaceDiagram(props: { stream: StreamState; onClose: () => vo
 
       <div className="scroll-thin flex-1 space-y-6 overflow-y-auto p-4">
         {corridors.size === 0 ? (
-          <div className="py-12 text-center text-sm text-ink-3">
+          <EmptyState>
             No intersections are assigned to a corridor yet.
-          </div>
+          </EmptyState>
         ) : (
           Array.from(corridors.entries()).map(([name, corridor]) => (
             <CorridorChart

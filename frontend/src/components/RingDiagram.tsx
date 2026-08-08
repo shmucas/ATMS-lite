@@ -126,7 +126,7 @@ export function RingDiagram({
 
   if (rings.length === 0) {
     return (
-      <div className="py-8 text-center text-sm text-ink-3">
+      <div className="px-4 py-8 text-center text-sm text-ink-3">
         Ring configuration not available from this controller.
       </div>
     )
@@ -136,7 +136,7 @@ export function RingDiagram({
 
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+      <h3 className="section-label mb-2">
         Ring &amp; barrier {armed && <span className="ml-1 text-degraded">· control live, click phases to select</span>}
       </h3>
       <div className="flex gap-1.5">
@@ -144,7 +144,7 @@ export function RingDiagram({
           {rings.map((r) => (
             <div
               key={r.ring}
-              className="flex h-14 items-center text-[11px] font-semibold text-ink-3"
+              className="fine flex h-14 items-center font-semibold text-ink-3"
             >
               R{r.ring}
             </div>
@@ -160,7 +160,7 @@ export function RingDiagram({
                   'border-r-2 border-dashed border-line-strong',
               )}
             >
-              <div className="pb-1 text-center text-[9px] font-semibold uppercase tracking-wider text-ink-3">
+              <div className="section-label pb-1 text-center">
                 Barrier {bi + 1}
               </div>
               {rings.map((r) => {
@@ -189,7 +189,7 @@ export function RingDiagram({
           ))}
         </div>
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-ink-3">
+      <div className="fine mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-3">
         <Dot c={FILL.green} l="green" />
         <Dot c={FILL.yellow} l="yellow" />
         <Dot c={FILL.red} l="red" />

@@ -44,12 +44,12 @@ function uptimeText(ticks?: number) {
 function Tile(props: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-lg border border-line bg-panel-2 px-3 py-2.5">
-      <div className="text-[11px] text-ink-3">{props.label}</div>
+      <div className="fine text-ink-3">{props.label}</div>
       <div className="mt-0.5 text-xl font-semibold text-ink">
         {props.value}
       </div>
       {props.hint && (
-        <div className="text-[10px] text-ink-3">{props.hint}</div>
+        <div className="fine text-ink-3">{props.hint}</div>
       )}
     </div>
   )
@@ -89,14 +89,14 @@ export function HealthPanel(props: {
       </div>
 
       <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label mb-2">
           Poll latency · last {history.length}
         </h3>
         <Sparkline values={history} />
       </section>
 
       <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label mb-2">
           Events
         </h3>
         {events.length === 0 ? (
@@ -115,7 +115,7 @@ export function HealthPanel(props: {
                 </span>
                 <span
                   className={clsx(
-                    'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium',
+                    'fine shrink-0 rounded px-1.5 py-0.5 font-semibold',
                   )}
                   style={
                     e.kind === 'disconnected'

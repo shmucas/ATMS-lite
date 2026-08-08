@@ -17,7 +17,7 @@ export function CoordMonitor({ snapshot }: { snapshot: Snapshot }) {
 
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">
+      <h3 className="section-label mb-2">
         Coordination
       </h3>
       <div className="grid grid-cols-3 gap-2">
@@ -45,14 +45,12 @@ export function CoordMonitor({ snapshot }: { snapshot: Snapshot }) {
 
 function Item(props: { label: string; value: string | number; hint?: string }) {
   return (
-    <div className="rounded-lg border border-line bg-panel-2 px-3 py-2">
-      <div className="text-[11px] text-ink-3">{props.label}</div>
-      <div className="tabular mt-0.5 text-base font-semibold text-ink">
+    <div className="rounded-lg border border-line bg-panel-2 px-3 py-2.5">
+      <div className="section-label">{props.label}</div>
+      <div className="tabular mt-1 text-base font-semibold tracking-tight text-ink">
         {props.value}
       </div>
-      {props.hint && (
-        <div className="text-[10px] text-ink-3">{props.hint}</div>
-      )}
+      {props.hint && <div className="fine mt-0.5 text-ink-3">{props.hint}</div>}
     </div>
   )
 }

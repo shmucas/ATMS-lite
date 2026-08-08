@@ -188,7 +188,7 @@ export function IntersectionEditor(props: {
           <>
             <Field label="Name">
               <input
-                className="input"
+                className="input w-full"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Main St & 3rd Ave"
@@ -236,7 +236,7 @@ export function IntersectionEditor(props: {
 
             <Field label="IP address / host">
               <input
-                className="input"
+                className="input w-full"
                 value={host}
                 onChange={(e) => setHost(e.target.value)}
                 placeholder="10.42.0.2"
@@ -245,7 +245,7 @@ export function IntersectionEditor(props: {
 
             <Field label="Port">
               <input
-                className="input"
+                className="input w-full"
                 value={port}
                 onChange={(e) => setPort(e.target.value)}
                 placeholder="161"
@@ -255,7 +255,7 @@ export function IntersectionEditor(props: {
 
             <Field label="Device API">
               <select
-                className="input"
+                className="input w-full"
                 value={deviceType}
                 onChange={(e) => {
                   const v = e.target.value;
@@ -293,14 +293,14 @@ export function IntersectionEditor(props: {
             <Field label="SNMP communities (optional)">
               <div className="space-y-2">
                 <input
-                  className="input"
+                  className="input w-full"
                   value={readCommunity}
                   onChange={(e) => setReadCommunity(e.target.value)}
                   placeholder="Read community (blank = server default)"
                   autoComplete="off"
                 />
                 <input
-                  className="input"
+                  className="input w-full"
                   type="password"
                   value={writeCommunity}
                   onChange={(e) => setWriteCommunity(e.target.value)}

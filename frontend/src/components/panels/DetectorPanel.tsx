@@ -1,13 +1,12 @@
 import type { Snapshot } from '../../types'
+import { EmptyState } from '../ui'
 
 const BAR = 'var(--color-accent)'
 
 export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
   if (!snapshot) {
     return (
-      <div className="py-12 text-center text-sm text-ink-3">
-        No data yet.
-      </div>
+      <EmptyState>No data yet.</EmptyState>
     )
   }
   const moe = snapshot.moe?.phases.filter((p) => p.phase <= 8) ?? []
@@ -17,7 +16,7 @@ export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label mb-3">
           Green utilization
         </h3>
         {moe.length === 0 ? (
@@ -45,7 +44,7 @@ export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
                 </span>
               </div>
             ))}
-            <p className="pt-1 text-[10px] text-ink-3">
+            <p className="fine pt-1 text-ink-3">
               Share of the last {snapshot.moe?.window_polls} polls each phase was
               green. Computed from the signal stream, so it needs no detectors.
             </p>
@@ -54,7 +53,7 @@ export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
       </section>
 
       <section>
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-3">
+        <h3 className="section-label mb-3">
           Detectors
         </h3>
         {!anyReporting && (
@@ -65,7 +64,7 @@ export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
         )}
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] text-ink-3">
+            <tr className="fine text-left text-ink-3">
               <th className="pb-1 font-medium">Det</th>
               <th className="pb-1 font-medium">Volume</th>
               <th className="pb-1 font-medium">Occ</th>
@@ -86,7 +85,7 @@ export function DetectorPanel({ snapshot }: { snapshot?: Snapshot }) {
                 </td>
                 <td className="py-1.5">
                   <span
-                    className="rounded px-1.5 py-0.5 text-[11px]"
+                    className="fine rounded px-1.5 py-0.5"
                     style={
                       d.reporting
                         ? { background: 'color-mix(in srgb, var(--color-online) 15%, transparent)', color: 'var(--color-online)' }
