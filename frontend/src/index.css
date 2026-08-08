@@ -36,7 +36,6 @@
      this is a monitoring dashboard, nothing here is thrown or dragged,
      so overshoot would only be decoration. */
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-in-soft: cubic-bezier(0.64, 0, 0.78, 0.39);
 }
 
 html,
@@ -67,56 +66,62 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Section heading above a group of readouts. Replaces the ad-hoc
-   "text-[11px] uppercase tracking-wider" strings scattered through the
-   panels, so every section label is the same size, weight, and tracking. */
-.section-label {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--color-ink-3);
-}
-
-/* Fine print: timestamps, units, hints. One size instead of the mix of
-   10px and 11px one-offs the panels grew. */
-.fine {
-  font-size: 0.6875rem;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-}
-
-/* A visible keyboard focus ring everywhere, since the pointer-driven
-   hover states leave keyboard users with nothing to follow. */
+/* A visible keyboard focus ring everywhere, since the pointer-driven hover
+   states leave keyboard users with nothing to follow. No border-radius here:
+   the outline already follows each element's own corners, and setting one
+   would reshape pills and inputs the moment they take focus. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 0.375rem;
 }
 
-/* No width here on purpose. `.input` is unlayered, so a width declared in
-   it would beat any Tailwind w-* utility regardless of source order, and
-   the narrow numeric fields would all stretch. Callers set their own
-   width; the full-width form fields ask for w-full. */
-.input {
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-line-strong);
-  background: var(--color-panel-2);
-  color: var(--color-ink);
-  padding: 0.5rem 0.625rem;
-  font-size: 0.8125rem;
-  transition: border-color 120ms var(--ease-out-soft);
-}
-.input::placeholder {
-  color: var(--color-ink-3);
-}
-.input:hover {
-  border-color: var(--color-ink-3);
-}
-.input:focus {
-  outline: none;
-  border-color: var(--color-accent);
+/* These live in @layer components on purpose. An unlayered rule beats every
+   Tailwind utility regardless of source order, so `.section-label text-ink`
+   would silently keep the muted color and `.input w-16` would keep the full
+   width. Inside the components layer, utilities win, and a class string
+   means what it says. */
+@layer components {
+  /* Section heading above a group of readouts. Replaces the ad-hoc
+     "text-[11px] uppercase tracking-wider" strings scattered through the
+     panels, so every section label is one size, weight, and tracking. */
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  /* Fine print: timestamps, units, hints. One size instead of the mix of
+     10px and 11px one-offs the panels grew. */
+  .fine {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+
+  /* No width declared: every caller states its own, and the full-width
+     form fields ask for w-full. */
+  .input {
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-panel-2);
+    color: var(--color-ink);
+    padding: 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+    transition: border-color 120ms var(--ease-out-soft);
+  }
+  .input::placeholder {
+    color: var(--color-ink-3);
+  }
+  .input:hover {
+    border-color: var(--color-ink-3);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
 }
 
 /* Enter transitions for the surfaces that slide in. Each one leaves the

@@ -17,7 +17,7 @@ import {
   type PcdCycle,
 } from '../lib/purdueCoordination'
 import type { StreamState } from '../lib/stream'
-import { CloseButton, EmptyState, PanelHeader } from './ui'
+import { CloseButton, EmptyState, Notice, PanelHeader } from './ui'
 
 const MARGIN = { top: 16, right: 20, bottom: 30, left: 40 }
 const PLOT_HEIGHT = 240
@@ -62,17 +62,11 @@ function Tile(props: { label: string; value: string; unit?: string }) {
 
 function ReportError({ error }: { error: string }) {
   return (
-    <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-sm text-offline">
+    <Notice>
       {error.includes('ATMS_DB_DSN')
         ? 'Hi-res capture is not enabled. Set ATMS_DB_DSN to record events for reports.'
         : error}
-    </div>
-  )
-}
-
-function ReportEmpty({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="py-10 text-center text-sm text-ink-3">{children}</div>
+    </Notice>
   )
 }
 
@@ -338,15 +332,15 @@ function SplitMonitor(props: { id: string; start: string; end: string; minutes: 
   if (error) return <ReportError error={error} />
 
   if (events == null) {
-    return <ReportEmpty>Loading...</ReportEmpty>
+    return <EmptyState>Loading...</EmptyState>
   }
 
   if (phases.length === 0) {
     return (
-      <ReportEmpty>
+      <EmptyState>
         No complete phase splits in the last {minutes} min yet. Splits appear once a phase
         has run a full green-to-yellow cycle.
-      </ReportEmpty>
+      </EmptyState>
     )
   }
 
@@ -545,20 +539,20 @@ function PurdueCoordination(props: { id: string; start: string; end: string; min
   if (error) return <ReportError error={error} />
 
   if (events == null) {
-    return <ReportEmpty>Loading...</ReportEmpty>
+    return <EmptyState>Loading...</EmptyState>
   }
 
   if (phases.length === 0) {
     return (
-      <ReportEmpty>
+      <EmptyState>
         No complete phase cycles in the last {minutes} min yet. Cycles appear once a phase
         has run a full green-to-green cycle.
-      </ReportEmpty>
+      </EmptyState>
     )
   }
 
   if (channels.length === 0) {
-    return <ReportEmpty>No detector activity in the last {minutes} min yet.</ReportEmpty>
+    return <EmptyState>No detector activity in the last {minutes} min yet.</EmptyState>
   }
 
   return (

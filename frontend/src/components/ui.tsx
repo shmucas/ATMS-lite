@@ -7,6 +7,7 @@
  * lands once instead of a dozen times.
  */
 import clsx from "clsx";
+import { useEffect } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant =
@@ -159,6 +160,15 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  // Escape cancels, the conventional way out of a modal.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCancel();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onCancel]);
+
   return (
     // Fixed, not absolute: mounted inside a drawer, an absolute scrim
     // covers only that column and the dialog sits off-center. The z index
@@ -177,10 +187,12 @@ export function ConfirmDialog({
         {body && <div className="mt-1.5 text-xs text-ink-2">{body}</div>}
         {error && <Notice className="mt-3">{error}</Notice>}
         <div className="mt-4 flex justify-end gap-2">
-          <Button size="md" onClick={onCancel}>
+          {/* Focus lands on Cancel, never on the destructive button: Enter
+              on an unread dialog must not delete anything. */}
+          <Button size="md" onClick={onCancel} autoFocus>
             Cancel
           </Button>
-          <Button size="md" variant="danger" onClick={onConfirm} autoFocus>
+          <Button size="md" variant="danger" onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </div>
