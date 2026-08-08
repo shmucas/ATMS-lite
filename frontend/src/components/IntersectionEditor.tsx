@@ -1,8 +1,15 @@
-import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { intersectionsApi, type ProbeResult } from "../lib/intersections";
 import type { DeviceType, IntersectionInfo, Movement } from "../types";
 import { MovementsPanel } from "./MovementsPanel";
+import {
+  Button,
+  CloseButton,
+  ConfirmDialog,
+  Notice,
+  PanelHeader,
+  Tabs,
+} from "./ui";
 
 const DEVICE_LABEL: Record<DeviceType, string> = {
   maxtime: "Q-Free MaxTime (NTCIP/SNMP)",
@@ -11,6 +18,11 @@ const DEVICE_LABEL: Record<DeviceType, string> = {
 };
 
 type Tab = "details" | "movements";
+
+const TABS = [
+  { id: "details", label: "Details" },
+  { id: "movements", label: "Movements" },
+] as const satisfies readonly { id: Tab; label: string }[];
 
 export interface EditorTarget {
   mode: "create" | "edit";
@@ -33,6 +45,7 @@ export function IntersectionEditor(props: {
 }) {
   const { target, onClose, onSaved, onPickLocation, picking } = props;
   const [tab, setTab] = useState<Tab>("details");
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const [name, setName] = useState(target.name);
   const [host, setHost] = useState(target.host);
   const [port, setPort] = useState(String(target.port || 161));
@@ -126,7 +139,7 @@ export function IntersectionEditor(props: {
 
   const remove = async () => {
     if (target.mode !== "edit" || !target.id) return;
-    if (!window.confirm(`Remove ${name} from the network?`)) return;
+    setConfirmRemove(false);
     setBusy(true);
     setError(null);
     try {
@@ -139,51 +152,15 @@ export function IntersectionEditor(props: {
   };
 
   return (
-    <aside className="flex h-full w-full flex-col border-l border-line bg-panel sm:w-[380px]">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <h2 className="text-base font-bold text-ink">
-          {target.mode === "create"
-            ? "Create intersection"
-            : "Edit intersection"}
-        </h2>
-        <button
-          onClick={onClose}
-          className="shrink-0 rounded-md p-1.5 text-ink-3 hover:bg-panel-2 hover:text-ink"
-          aria-label="Close"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+    <aside className="enter-right flex h-full w-full flex-col border-l border-line bg-panel sm:w-[380px]">
+      <PanelHeader
+        title={
+          target.mode === "create" ? "Create intersection" : "Edit intersection"
+        }
+        actions={<CloseButton onClick={onClose} />}
+      />
 
-      <div className="flex gap-1 border-b border-line px-3 pt-2">
-        {(
-          [
-            { id: "details", label: "Details" },
-            { id: "movements", label: "Movements" },
-          ] as { id: Tab; label: string }[]
-        ).map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={clsx(
-              "rounded-t-md px-3 py-2 text-sm font-medium transition-colors",
-              tab === t.id
-                ? "border-b-2 border-accent text-ink"
-                : "text-ink-3 hover:text-ink-2",
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <Tabs tabs={TABS} value={tab} onChange={setTab} className="pt-1" />
 
       <div className="scroll-thin flex-1 space-y-4 overflow-y-auto p-4">
         {tab === "movements" ? (
@@ -232,7 +209,7 @@ export function IntersectionEditor(props: {
                       </span>
                       <button
                         type="button"
-                        className="text-accent hover:underline"
+                        className="font-semibold text-accent hover:underline"
                         onClick={() => {
                           setLat(null);
                           setLon(null);
@@ -242,15 +219,11 @@ export function IntersectionEditor(props: {
                       </button>
                     </div>
                   )}
-                  <button
-                    type="button"
-                    onClick={onPickLocation}
-                    className="w-full rounded-lg border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink-2 hover:bg-panel-2"
-                  >
+                  <Button onClick={onPickLocation} className="w-full">
                     {lat != null && lon != null
                       ? "Re-pin on map"
                       : "Pin on map"}
-                  </button>
+                  </Button>
                   {lat == null && lon == null && (
                     <div className="text-xs text-ink-3">
                       Not pinned. Pin on the map, or leave unpinned to add it
@@ -334,7 +307,7 @@ export function IntersectionEditor(props: {
                   placeholder="Write community (blank = server default)"
                   autoComplete="new-password"
                 />
-                <div className="text-[10px] text-ink-3">
+                <div className="fine text-ink-3">
                   Stored server-side outside the committed config. Blank keeps
                   the current value.
                 </div>
@@ -346,14 +319,13 @@ export function IntersectionEditor(props: {
                 <div className="text-xs text-ink-2">
                   Check the device answers SNMP before saving.
                 </div>
-                <button
-                  type="button"
+                <Button
+                  className="shrink-0"
                   disabled={probing || !host.trim()}
                   onClick={testConnection}
-                  className="shrink-0 rounded-md border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink-2 hover:bg-panel disabled:opacity-40"
                 >
                   {probing ? "Testing..." : "Test connection"}
-                </button>
+                </Button>
               </div>
               {probeResult && (
                 <div
@@ -370,56 +342,52 @@ export function IntersectionEditor(props: {
               )}
             </div>
 
-            {error && (
-              <div className="rounded-md border border-offline/30 bg-offline/10 px-3 py-2 text-xs text-offline">
-                {error}
-              </div>
-            )}
+            {error && <Notice>{error}</Notice>}
           </>
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-line p-3">
+      <div className="flex items-center justify-between gap-2 border-t border-line bg-panel p-3">
         {target.mode === "edit" ? (
-          <button
-            type="button"
+          <Button
+            size="md"
+            variant="ghost"
+            className="text-offline hover:bg-offline/10 hover:text-offline"
             disabled={busy}
-            onClick={remove}
-            className="rounded-lg px-3 py-2 text-xs font-semibold text-offline hover:bg-offline/10 disabled:opacity-40"
+            onClick={() => setConfirmRemove(true)}
           >
             Remove
-          </button>
+          </Button>
         ) : (
           <span />
         )}
         <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-line-strong px-3.5 py-2 text-xs font-semibold text-ink-2 hover:bg-panel-2"
-          >
+          <Button size="md" onClick={onClose}>
             Cancel
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={save}
-            className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-black hover:brightness-110 disabled:opacity-40"
-          >
+          </Button>
+          <Button size="md" variant="primary" disabled={busy} onClick={save}>
             {target.mode === "create" ? "Create" : "Save"}
-          </button>
+          </Button>
         </div>
       </div>
+
+      {confirmRemove && (
+        <ConfirmDialog
+          title={`Remove ${name || "this intersection"}?`}
+          body="This removes it from the network and stops polling. The controller itself is not touched."
+          confirmLabel="Remove"
+          onCancel={() => setConfirmRemove(false)}
+          onConfirm={remove}
+        />
+      )}
     </aside>
   );
 }
 
 function Field(props: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">
-        {props.label}
-      </span>
+    <label className="block space-y-1.5">
+      <span className="section-label block">{props.label}</span>
       {props.children}
     </label>
   );

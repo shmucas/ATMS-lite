@@ -140,11 +140,16 @@ h3 {
   to { transform: scale(1); opacity: 1; }
 }
 
-.enter-right { animation: slide-in-right 180ms var(--ease-out-soft) both; }
-.enter-left { animation: slide-in-left 180ms var(--ease-out-soft) both; }
-.enter-bottom { animation: slide-in-bottom 200ms var(--ease-out-soft) both; }
-.enter-fade { animation: fade-in 140ms var(--ease-out-soft) both; }
-.enter-dialog { animation: dialog-in 160ms var(--ease-out-soft) both; }
+/* Fill is `backwards`, not `both`, deliberately. `both` leaves the final
+   transform applied forever, and an element with a transform becomes the
+   containing block for any position:fixed descendant, which would trap a
+   dialog opened from inside a drawer. `backwards` applies the start frame
+   before the animation and leaves nothing behind after it. */
+.enter-right { animation: slide-in-right 180ms var(--ease-out-soft) backwards; }
+.enter-left { animation: slide-in-left 180ms var(--ease-out-soft) backwards; }
+.enter-bottom { animation: slide-in-bottom 200ms var(--ease-out-soft) backwards; }
+.enter-fade { animation: fade-in 140ms var(--ease-out-soft) backwards; }
+.enter-dialog { animation: dialog-in 160ms var(--ease-out-soft) backwards; }
 
 /* Leaflet dark-tuning: recess the map so markers and panels read on top. */
 .leaflet-container {
@@ -214,7 +219,7 @@ h3 {
   .enter-left,
   .enter-bottom,
   .enter-dialog {
-    animation: fade-in 140ms var(--ease-out-soft) both;
+    animation: fade-in 140ms var(--ease-out-soft) backwards;
   }
   *,
   *::before,
