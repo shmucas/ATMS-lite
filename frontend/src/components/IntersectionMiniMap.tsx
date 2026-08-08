@@ -88,7 +88,7 @@ export function IntersectionMiniMap(props: {
   const { lat, lon, movements, snapshot, editable, onDragMovement } = props;
 
   return (
-    <div className="h-56 w-full overflow-hidden rounded-lg border border-[var(--color-line)]">
+    <div className="h-56 w-full overflow-hidden rounded-lg border border-line">
       <MapContainer
         key={`${lat},${lon}`}
         center={[lat, lon]}

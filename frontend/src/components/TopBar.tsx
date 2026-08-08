@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { StreamState } from '../lib/stream'
+import { Button } from './ui'
 
 interface Weather {
   temp: number
@@ -47,25 +48,33 @@ function Clock() {
     return () => window.clearInterval(t)
   }, [])
   return (
-    <span className="tabular text-xs font-semibold text-[var(--color-ink)]">
+    <span className="tabular text-xs font-semibold tracking-tight text-ink">
       {now.toLocaleTimeString([], { hour12: false })}
     </span>
   )
 }
 
+/* One count from the fleet. The number carries the weight and the label
+   stays quiet, so the row scans as four numbers rather than eight words. */
 function Stat(props: { value: number; label: string; color: string }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-baseline gap-1.5">
       <span
-        className="h-2 w-2 rounded-full"
+        className="mr-0.5 h-2 w-2 shrink-0 self-center rounded-full"
         style={{ background: props.color }}
       />
-      <span className="text-sm font-semibold text-[var(--color-ink)]">
+      <span className="tabular text-sm font-semibold text-ink">
         {props.value}
       </span>
-      <span className="text-xs text-[var(--color-ink-3)]">{props.label}</span>
+      <span className="fine text-ink-3">{props.label}</span>
     </div>
   )
+}
+
+/* Vertical hairline between groups in the right-hand cluster. Cheaper to
+   read than the wide gaps that used to separate them. */
+function Divider() {
+  return <span className="h-5 w-px bg-line" />
 }
 
 export function TopBar({
@@ -99,9 +108,9 @@ export function TopBar({
   const weather = useWeather(first?.lat ?? undefined, first?.lon ?? undefined)
 
   return (
-    <header className="z-[1000] flex items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-panel)] px-5 py-2.5">
-      <div className="flex items-center gap-3">
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--color-accent)]/15 text-[var(--color-accent)]">
+    <header className="z-[1000] flex items-center gap-6 border-b border-line bg-panel px-4 py-2.5">
+      <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/15 text-accent">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
             <rect x="8" y="2" width="8" height="20" rx="2" />
             <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none" />
@@ -110,16 +119,16 @@ export function TopBar({
           </svg>
         </div>
         <div>
-          <div className="text-sm font-bold tracking-tight text-[var(--color-ink)]">
-            ATMS<span className="text-[var(--color-accent)]">-lite</span>
+          <div className="text-sm font-bold tracking-tight text-ink">
+            ATMS<span className="text-accent">-lite</span>
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-[var(--color-ink-3)]">
-            Traffic operations
-          </div>
+          <div className="section-label">Traffic operations</div>
         </div>
       </div>
 
-      <div className="flex items-center gap-5">
+      {/* Fleet counts sit next to the identity rather than centered, so the
+          header stays readable as the button row grows. */}
+      <div className="flex shrink-0 items-center gap-4 border-l border-line pl-6">
         <Stat value={online} label="online" color="var(--color-online)" />
         {degraded > 0 && (
           <Stat value={degraded} label="degraded" color="var(--color-degraded)" />
@@ -130,49 +139,34 @@ export function TopBar({
         )}
       </div>
 
-      <div className="flex items-center gap-4">
-        <button
-          type="button"
+      <div className="ml-auto flex items-center gap-2">
+        <Button
+          variant={activityOpen ? 'active' : 'neutral'}
+          aria-pressed={activityOpen}
           onClick={onToggleActivity}
-          className={
-            activityOpen
-              ? 'rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)]'
-              : 'rounded-lg border border-[var(--color-line-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
-          }
         >
           Activity
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant={corridorOpen ? 'active' : 'neutral'}
+          aria-pressed={corridorOpen}
           onClick={onToggleCorridor}
-          className={
-            corridorOpen
-              ? 'rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)]'
-              : 'rounded-lg border border-[var(--color-line-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
-          }
         >
-          Time-space diagram
-        </button>
-        <button
-          type="button"
+          Time-space
+        </Button>
+        <Button
+          variant={reportsOpen ? 'active' : 'neutral'}
+          aria-pressed={reportsOpen}
           onClick={onToggleReports}
-          className={
-            reportsOpen
-              ? 'rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)]'
-              : 'rounded-lg border border-[var(--color-line-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]'
-          }
         >
-          ATSPM Reports
-        </button>
-        <button
-          type="button"
-          onClick={onAddIntersection}
-          className="rounded-lg border border-[var(--color-line-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-2)] hover:bg-[var(--color-panel-2)]"
-        >
-          + Add intersection
-        </button>
+          Reports
+        </Button>
+        <Button onClick={onAddIntersection}>+ Add intersection</Button>
+
+        <Divider />
+
         {weather && (
-          <span className="text-xs text-[var(--color-ink-2)]">
+          <span className="fine whitespace-nowrap text-ink-2">
             {WEATHER_TEXT[weather.code] ?? ''} ·{' '}
             {Math.round((weather.temp * 9) / 5 + 32)}
             {'°'}F
@@ -188,7 +182,7 @@ export function TopBar({
                 : 'var(--color-offline)',
             }}
           />
-          <span className="text-xs text-[var(--color-ink-2)]">
+          <span className="fine text-ink-2">
             {stream.wsConnected ? 'Live' : 'Offline'}
           </span>
         </span>

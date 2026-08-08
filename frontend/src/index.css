@@ -9,7 +9,9 @@
      colors (red/yellow/green) so the two never get confused. */
   /* Named "canvas", not "base": Tailwind reserves "base" for its text-base
      font-size utility, and a theme color of that name silently overrides it,
-     turning any text-base element's color into this background color. */
+     turning any text-base element's color into this background color.
+     Check any new --color-* name against Tailwind's utility namespace the
+     same way before adding it. */
   --color-canvas: #0a0f16;
   --color-panel: #111823;
   --color-panel-2: #161f2c;
@@ -23,6 +25,17 @@
   --color-online: #10b981;
   --color-degraded: #f59e0b;
   --color-offline: #ef4444;
+
+  /* Elevation. Floating chrome over the map gets `raised`; sheets and
+     dialogs that cover content get `overlay`, which is deeper so the
+     bigger surface reads as thicker. */
+  --shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  /* One motion vocabulary. Everything is short and critically damped:
+     this is a monitoring dashboard, nothing here is thrown or dragged,
+     so overshoot would only be decoration. */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 html,
@@ -37,25 +50,114 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tracking is size-specific. Headings read too loose as they grow, so they
+   tighten; the small uppercase labels this UI leans on need the opposite. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-.input {
-  width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-line-strong);
-  background: var(--color-panel-2);
-  color: var(--color-ink);
-  padding: 0.5rem 0.625rem;
-  font-size: 0.8125rem;
+/* A visible keyboard focus ring everywhere, since the pointer-driven hover
+   states leave keyboard users with nothing to follow. No border-radius here:
+   the outline already follows each element's own corners, and setting one
+   would reshape pills and inputs the moment they take focus. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
-.input:focus {
-  outline: none;
-  border-color: var(--color-accent);
+
+/* These live in @layer components on purpose. An unlayered rule beats every
+   Tailwind utility regardless of source order, so `.section-label text-ink`
+   would silently keep the muted color and `.input w-16` would keep the full
+   width. Inside the components layer, utilities win, and a class string
+   means what it says. */
+@layer components {
+  /* Section heading above a group of readouts. Replaces the ad-hoc
+     "text-[11px] uppercase tracking-wider" strings scattered through the
+     panels, so every section label is one size, weight, and tracking. */
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  /* Fine print: timestamps, units, hints. One size instead of the mix of
+     10px and 11px one-offs the panels grew. */
+  .fine {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+
+  /* No width declared: every caller states its own, and the full-width
+     form fields ask for w-full. */
+  .input {
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-panel-2);
+    color: var(--color-ink);
+    padding: 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+    transition: border-color 120ms var(--ease-out-soft);
+  }
+  .input::placeholder {
+    color: var(--color-ink-3);
+  }
+  .input:hover {
+    border-color: var(--color-ink-3);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
 }
+
+/* Enter transitions for the surfaces that slide in. Each one leaves the
+   way it came: the drawers along their own edge, the sheets from the
+   bottom, the dialog from its own center. */
+@keyframes slide-in-right {
+  from { transform: translateX(1.5rem); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-1.5rem); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-bottom {
+  from { transform: translateY(1.5rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dialog-in {
+  from { transform: scale(0.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Fill is `backwards`, not `both`, deliberately. `both` leaves the final
+   transform applied forever, and an element with a transform becomes the
+   containing block for any position:fixed descendant, which would trap a
+   dialog opened from inside a drawer. `backwards` applies the start frame
+   before the animation and leaves nothing behind after it. */
+.enter-right { animation: slide-in-right 180ms var(--ease-out-soft) backwards; }
+.enter-left { animation: slide-in-left 180ms var(--ease-out-soft) backwards; }
+.enter-bottom { animation: slide-in-bottom 200ms var(--ease-out-soft) backwards; }
+.enter-fade { animation: fade-in 140ms var(--ease-out-soft) backwards; }
+.enter-dialog { animation: dialog-in 160ms var(--ease-out-soft) backwards; }
 
 /* Leaflet dark-tuning: recess the map so markers and panels read on top. */
 .leaflet-container {
@@ -71,20 +173,42 @@ body {
   border-color: var(--color-line) !important;
   color: var(--color-ink-2) !important;
 }
+.leaflet-bar a:hover {
+  background: var(--color-panel-2) !important;
+  color: var(--color-ink) !important;
+}
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: var(--color-panel-2);
   color: var(--color-ink);
   border: 1px solid var(--color-line);
 }
+/* The attribution strip is Leaflet's own white bar; tone it into the theme
+   instead of letting it glare at the bottom of a dark map. */
+.leaflet-control-attribution {
+  background: rgba(17, 24, 35, 0.75) !important;
+  color: var(--color-ink-3) !important;
+  backdrop-filter: blur(4px);
+}
+.leaflet-control-attribution a {
+  color: var(--color-ink-2) !important;
+}
 
 /* Custom scrollbar for the detail panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
 .scroll-thin::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
   background: var(--color-line-strong);
   border-radius: 4px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-3);
 }
 .scroll-thin::-webkit-scrollbar-track {
   background: transparent;
@@ -94,4 +218,46 @@ body {
   0% { transform: scale(0.8); opacity: 0.7; }
   70% { transform: scale(1.8); opacity: 0; }
   100% { opacity: 0; }
+}
+
+/* Reduced motion still gets feedback, just not travel: the surfaces
+   cross-fade in place and the map's pulsing selection ring holds still. */
+@media (prefers-reduced-motion: reduce) {
+  .enter-right,
+  .enter-left,
+  .enter-bottom,
+  .enter-dialog {
+    animation: fade-in 140ms var(--ease-out-soft) backwards;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .enter-right,
+  .enter-left,
+  .enter-bottom,
+  .enter-dialog,
+  .enter-fade {
+    animation-duration: 140ms !important;
+  }
+}
+
+/* Frost the translucent chrome solid rather than dropping the blur and
+   leaving map tiles bleeding through the text. */
+@media (prefers-reduced-transparency: reduce) {
+  .material,
+  .leaflet-control-attribution {
+    background: var(--color-panel) !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Floating chrome over the map: a translucent layer the map moves under,
+   rather than an opaque card punched into it. */
+.material {
+  background: color-mix(in srgb, var(--color-panel) 85%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
 }
